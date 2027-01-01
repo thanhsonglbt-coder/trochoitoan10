@@ -7,7 +7,7 @@
 <meta name="description" content="Games Toán 10: trò chơi, mô phỏng và phiếu học tập Toán lớp 10 cho học sinh. smath.io.vn">
 <meta name="theme-color" content="#17483c">
 <meta property="og:title" content="Games Toán 10">
-<meta property="og:description" content="Học Toán 10 qua trò chơi và mô phỏng: tập hợp, hệ thức lượng, vectơ.">
+<meta property="og:description" content="Học Toán 10 qua trò chơi và mô phỏng: tập hợp, bất phương trình hai ẩn, hệ thức lượng, vectơ, thống kê.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2317483c'/%3E%3Cpath d='M12 48h40L24 14z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -72,7 +72,7 @@ footer p{margin:0}
   <div class="wrap">
     <div>
       <h1>Games Toán 10</h1>
-      <p class="lead">Trò chơi và mô phỏng về mệnh đề, tập hợp, hệ thức lượng và vectơ. Ở mỗi trò, em dự đoán trước, kiểm tra bằng mô hình, rồi tự giải thích.</p>
+      <p class="lead">Trò chơi và mô phỏng về mệnh đề, tập hợp, bất phương trình hai ẩn, hệ thức lượng, vectơ và thống kê. Ở mỗi trò, em dự đoán trước, kiểm tra bằng mô hình, rồi tự giải thích.</p>
     </div>
     <div class="board">
       <svg id="tri" viewBox="0 0 460 262" role="img" aria-label="Tam giác ABC có AB = 5, AC = 7 và góc A thay đổi được"></svg>
@@ -86,8 +86,10 @@ footer p{margin:0}
   <div class="filters" role="group" aria-label="Lọc theo chủ đề">
     <button data-topic="all" aria-pressed="true">Tất cả chủ đề</button>
     <button data-topic="logic" aria-pressed="false">Mệnh đề và tập hợp</button>
+    <button data-topic="ineq" aria-pressed="false">Bất phương trình hai ẩn</button>
     <button data-topic="triangle" aria-pressed="false">Hệ thức lượng</button>
     <button data-topic="vector" aria-pressed="false">Vectơ</button>
+    <button data-topic="stats" aria-pressed="false">Thống kê</button>
   </div>
   <p id="stars"></p>
 
@@ -121,6 +123,9 @@ const FIG = {
   counter: `<rect class="s" x="12" y="28" width="28" height="36" rx="3"/><rect class="s" x="48" y="28" width="28" height="36" rx="3"/><rect class="q" x="84" y="28" width="28" height="36" rx="3"/><text x="26" y="51">6</text><text x="62" y="51">12</text><text class="qf" x="98" y="51">4</text>`,
   error: `<path class="s" d="M28 22H92M28 38H104M28 70H74"/><path class="q" d="M28 54H98M102 48l10 10m0-10l-10 10"/><g style="font-size:11px"><text x="17" y="26" style="font-size:12px">1</text><text x="17" y="42" style="font-size:12px">2</text><text class="qf" x="17" y="58" style="font-size:12px">3</text><text x="17" y="74" style="font-size:12px">4</text></g>`,
   clock: `<path class="f" d="M62 48V19A29 29 0 1 1 33 48Z"/><circle class="s" cx="62" cy="48" r="29"/><path class="s" d="M62 19v5M91 48h-5M62 77v-5M33 48h5M57 12h10"/><path class="q" d="M62 48V28"/><circle class="sf" cx="62" cy="48" r="3"/>`,
+  region: `<path class="t" d="${grid}"/><path class="f" d="M26 76V34L50 28L92 76Z"/><path class="s" d="M26 84V10M12 76H112"/><path class="s" d="M14 37L86 19"/><path class="q" stroke-dasharray="5 4" d="M41 18L99 84"/>`,
+  stall: `<path class="f" d="M28 76V32L60 48L74 76Z"/><path class="s" d="M28 82V12M20 76H112"/><path class="s" d="M28 32L60 48L74 76"/><path class="q" stroke-dasharray="4 4" d="M36 24L98 77"/><circle class="qf" cx="60" cy="48" r="5"/>`,
+  dots: `<path class="s" d="M12 72H112M24 68v8M43 68v8M62 68v8M81 68v8M100 68v8"/><g class="sf"><circle cx="24" cy="58" r="6"/><circle cx="43" cy="58" r="6"/><circle cx="43" cy="43" r="6"/><circle cx="62" cy="58" r="6"/></g><circle class="qf" cx="100" cy="58" r="6"/><path class="q" d="M68 32Q88 26 98 44M98 44l-7-2M98 44l1-7"/>`,
   stations: `<path class="s" stroke-dasharray="4 5" d="M22 66C38 34 50 34 62 46S90 60 102 26"/><g fill="#fff"><circle class="s" cx="22" cy="66" r="11" style="fill:#fff"/><circle class="s" cx="62" cy="46" r="11" style="fill:#fff"/><circle class="q" cx="102" cy="26" r="11" style="fill:#fff"/></g><text x="22" y="71">1</text><text x="62" y="51">2</text><text class="qf" x="102" y="31">3</text>`,
   quiz: `<path class="s" d="M42 22H104M42 54H88M42 70H98"/><path class="q" d="M42 38H96"/><text x="25" y="27">A</text><text class="qf" x="25" y="43">B</text><text x="25" y="59">C</text><text x="25" y="75">D</text>`,
   cards: `<circle class="s" cx="48" cy="46" r="29"/><circle class="s" cx="76" cy="46" r="29"/><g class="sf"><circle cx="30" cy="40" r="3.5"/><circle cx="33" cy="54" r="3.5"/><circle cx="62" cy="38" r="3.5"/><circle cx="92" cy="40" r="3.5"/><circle cx="89" cy="55" r="3.5"/></g><path class="q" d="M40 68Q52 70 60 60M60 60l-6.5 1.5M60 60l-.5 6.5"/>`,
@@ -130,8 +135,9 @@ const FIG = {
 };
 /* Thêm trò chơi mới: chép file HTML vào thư mục games/ rồi thêm một mục vào danh sách dưới đây.
    group: "game" (trò chơi) | "sim" (mô phỏng) | "doc" (phiếu, hướng dẫn)
-   fig: tên một hình trong FIG; topics: "logic" | "triangle" | "vector" (có thể nhiều chủ đề) */
+   fig: tên một hình trong FIG; topics: "logic" | "ineq" | "triangle" | "vector" | "stats" (có thể nhiều chủ đề) */
 const SIM = "games/SK_6_Mo_phong_Tro_choi_Toan10.html";
+/* ba chủ đề của bộ học liệu SK_6 */
 const ALL = ["logic", "triangle", "vector"];
 const ITEMS = [
   { id: "kho-bau-cosin", group: "game", fig: "cosin", title: "Kho báu côsin", kind: "chơi cá nhân", topics: ["triangle"], href: "games/kho-bau-cosin.html",
@@ -146,6 +152,12 @@ const ITEMS = [
     desc: "Tìm dòng sai đầu tiên trong một lời giải, chọn lý do, rồi xem cách sửa." },
   { id: "thu-thach-60s", group: "game", fig: "clock", title: "Thử thách 60 giây", kind: "chơi tính giờ", topics: ALL, href: "games/thu-thach-60s.html",
     desc: "Trả lời nhanh các câu hỏi tạo ngẫu nhiên. Đúng liên tiếp thì điểm được nhân lên." },
+  { id: "vung-ha-canh", group: "game", fig: "region", title: "Vùng hạ cánh", kind: "chơi cá nhân", topics: ["ineq"], href: "games/vung-ha-canh.html",
+    desc: "Chọn miền nghiệm của bất phương trình và hệ bất phương trình trên bản đồ tọa độ. Để ý đường nét đứt." },
+  { id: "gian-hang-tet", group: "game", fig: "stall", title: "Gian hàng Tết", kind: "chơi cá nhân", topics: ["ineq"], href: "games/gian-hang-tet.html",
+    desc: "Lập hệ từ bảng nguyên liệu, rồi tìm phương án lãi nhất trên miền nghiệm với 3 lượt bán thử." },
+  { id: "xuong-so-lieu", group: "game", fig: "dots", title: "Xưởng số liệu", kind: "chơi cá nhân", topics: ["stats"], href: "games/xuong-so-lieu.html",
+    desc: "Dời các chấm trên trục số để mẫu số liệu có đúng số trung bình, trung vị, mốt, tứ phân vị hoặc phương sai." },
   { group: "game", fig: "stations", title: "Mở khóa trạm cứu hộ", kind: "chơi theo nhóm", topics: ALL, href: "games/Ba_tro_choi_SK_6.html",
     desc: "Ba trò chơi theo đội: Mở khóa trạm cứu hộ, Bắt lỗi máy đo, Đoán quy tắc bí mật." },
   { group: "game", fig: "quiz", title: "Đố vui trắc nghiệm Toán 10", kind: "chơi cá nhân", topics: ALL, href: SIM + "#game",
@@ -159,7 +171,7 @@ const ITEMS = [
   { group: "doc", fig: "sheet", title: "Phiếu học sinh và hướng dẫn giáo viên", kind: "in được", topics: ALL, href: "games/Phieu_hoc_sinh_va_huong_dan_SK_6.html",
     desc: "Phiếu ghi dự đoán theo trạm, bảng ghi số đo, đáp án và cách tổ chức." }
 ];
-const TOPIC_NAMES = { logic: "Mệnh đề và tập hợp", triangle: "Hệ thức lượng", vector: "Vectơ" };
+const TOPIC_NAMES = { logic: "Mệnh đề và tập hợp", ineq: "Bất phương trình hai ẩn", triangle: "Hệ thức lượng", vector: "Vectơ", stats: "Thống kê" };
 const STAR = '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" stroke-width="1.6" stroke-linejoin="round"/>';
 
 function record(id) { try { return JSON.parse(localStorage.getItem("smath10:" + id)) || null; } catch (e) { return null; } }
@@ -169,7 +181,7 @@ function render(topic) {
     list.closest("section").hidden = items.length === 0;
     list.innerHTML = items.map(it => {
       const rec = it.id ? record(it.id) : null;
-      const meta = [it.topics.length === 3 ? "Cả ba chủ đề" : it.topics.map(t => TOPIC_NAMES[t]).join(", "), it.kind].filter(Boolean).join(", ");
+      const meta = [it.topics.map((t, i) => i ? TOPIC_NAMES[t].toLowerCase() : TOPIC_NAMES[t]).join(", "), it.kind].filter(Boolean).join(", ");
       return `<article class="item"><svg viewBox="0 0 124 92" aria-hidden="true">${FIG[it.fig] || ""}</svg><div>
         <h3><a href="${it.href}">${it.title}</a></h3><p>${it.desc}</p><p class="meta">${meta}</p>
         ${rec && rec.plays ? `<div class="rec">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${i <= rec.stars ? "" : "off"}">${STAR}</svg>`).join("")}<span>${+rec.stars || 0}/3 sao, kỷ lục ${+rec.best || 0} điểm</span></div>` : ""}</div></article>`;

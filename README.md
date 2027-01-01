@@ -7,9 +7,9 @@ Tên miền dự kiến: **https://smath.io.vn**
 
 ```
 index.html     Trang chủ: liệt kê, lọc theo chủ đề, liên kết tới từng trò
-games/         Các file HTML trò chơi (3 file SK_6 giữ nguyên nội dung + 6 trò chơi mới)
+games/         Các file HTML trò chơi (3 file SK_6 giữ nguyên nội dung + 9 trò chơi mới)
 assets/        base.css   phông chữ và bảng màu của toàn trang (đổi màu ở :root)
-               common.css, common.js   dùng chung cho 6 trò chơi (âm thanh, lưu sao, màn kết quả)
+               common.css, common.js   dùng chung cho 9 trò chơi (âm thanh, lưu sao, màn kết quả)
                math.js, katex/         hiển thị công thức
                fonts/                  phông Be Vietnam Pro
 404.html       Trang báo lỗi khi gõ sai địa chỉ
@@ -25,8 +25,11 @@ CNAME          Tên miền riêng cho GitHub Pages (smath.io.vn)
 | Robot vectơ | Vectơ | Đoán hướng và độ dài, chọn k để robot tới pin |
 | Đội trưởng Venn | Mệnh đề và tập hợp | Hợp, giao, chỉ một nhóm, chuyển thẻ giữa các miền |
 | Thợ săn phản ví dụ | Mệnh đề và tập hợp | Mệnh đề, mệnh đề đảo, chọn thẻ số làm phản ví dụ |
-| Thám tử bắt lỗi | Cả 3 chủ đề | Tìm dòng sai trong lời giải, chọn lý do |
-| Thử thách 60 giây | Cả 3 chủ đề | Câu hỏi ngẫu nhiên, đúng liên tiếp được nhân điểm |
+| Vùng hạ cánh | Bất phương trình hai ẩn | Đoán một điểm có thuộc miền nghiệm không, rồi chọn miền nghiệm của hệ |
+| Gian hàng Tết | Bất phương trình hai ẩn | Lập hệ, đoán, bán thử để tìm phương án lãi nhất tại đỉnh của miền nghiệm |
+| Xưởng số liệu | Thống kê | Dời chấm trên trục số để đạt số trung bình, trung vị, mốt, tứ phân vị, phương sai cho trước |
+| Thám tử bắt lỗi | 3 chủ đề của SK_6 | Tìm dòng sai trong lời giải, chọn lý do |
+| Thử thách 60 giây | 3 chủ đề của SK_6 | Câu hỏi ngẫu nhiên, đúng liên tiếp được nhân điểm |
 
 Điểm cao và số sao được lưu ngay trên trình duyệt của học sinh (localStorage), không cần tài khoản, và hiện trên trang chủ.
 
@@ -41,7 +44,7 @@ CNAME          Tên miền riêng cho GitHub Pages (smath.io.vn)
   fig: "robot",             // tên một hình trong danh sách FIG, hoặc vẽ thêm hình SVG mới
   title: "Tên trò chơi",
   desc: "Mô tả ngắn một câu.",
-  topics: ["vector"],       // "logic" | "triangle" | "vector"
+  topics: ["vector"],       // "logic" | "ineq" | "triangle" | "vector" | "stats"
   href: "games/ten_file.html", kind: "chơi cá nhân"
 },
 ```

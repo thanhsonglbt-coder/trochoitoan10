@@ -1,5 +1,5 @@
 @import url(base.css);
-/* Khung chung của sáu trò chơi */
+/* Khung chung của các trò chơi */
 body{min-height:100vh}
 .top{background:var(--green);color:#fff;display:flex;align-items:center;gap:12px;padding:6px max(14px,calc((100% - 760px)/2));position:sticky;top:0;z-index:5}
 .top h1{margin:0;font-size:1.05rem;font-weight:600;line-height:1.25;flex:1;text-align:center}

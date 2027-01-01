@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xưởng số liệu · Games Toán 10</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/common.css">
+<style>
+#dots{max-height:none;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.move{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.data{font-size:1.08rem;margin:8px 0}
+.goal{margin:6px 0;padding-left:20px}
+.cmp{border-collapse:collapse;width:100%;margin:8px 0}
+.cmp th,.cmp td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);font-weight:400}
+.cmp thead th{font-weight:600}
+.cmp .y{color:var(--ok);font-weight:600}.cmp .n{color:var(--bad);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><a class="home" href="../index.html">Trang chủ</a><h1>Xưởng số liệu</h1><button id="snd" class="icon" aria-label="Bật hoặc tắt âm thanh"></button></header>
+<main>
+<section id="intro" class="panel">
+  <h2>Xếp mẫu số liệu theo đơn đặt hàng</h2>
+  <p>Mỗi chấm là một số liệu từ 0 đến 10. Em dời các chấm để mẫu số liệu có đúng số trung bình, trung vị, mốt, tứ phân vị hoặc phương sai như yêu cầu. Một đơn hàng có thể có nhiều đáp án.</p>
+  <p class="muted">Mỗi đơn: trả lời câu dự đoán (1 điểm), rồi xếp chấm và kiểm tra (3 điểm ở lần 1, 2 điểm ở lần 2, 1 điểm ở lần 3). Có 7 đơn, tối đa 28 điểm. Nên có giấy nháp và máy tính cầm tay.</p>
+  <button class="btn" id="start">Nhận đơn hàng</button>
+</section>
+<section id="play" class="panel" hidden>
+  <div class="hud"><span id="hRound"></span><span id="hScore"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="stepper"></div>
+  <div class="q" id="question"></div>
+  <svg id="dots" class="fig" viewBox="0 0 480 250" role="img" aria-label="Trục số từ 0 đến 10, mỗi chấm là một số liệu" hidden></svg>
+  <div id="area"></div>
+  <div id="fb" aria-live="polite"></div>
+  <div id="exp"></div>
+  <p><button class="btn" id="next" hidden>Đơn tiếp theo</button></p>
+</section>
+</main>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/common.js"></script>
+<script>
+const { $, rand, pick, shuffle, fmt, el } = SM;
+SM.initSound();
+const STEPS = ["Dự đoán", "Xếp số liệu", "Giải thích"];
+/* ---- thống kê, theo cách tính của SGK Kết nối tri thức ---- */
+const srt = a => a.slice().sort((p, q) => p - q);
+const sum = a => a.reduce((s, v) => s + v, 0);
+const mean = a => sum(a) / a.length;
+const med = a => { const s = srt(a), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const half = (a, hi) => { const s = srt(a), m = s.length >> 1; return hi ? s.slice(-m) : s.slice(0, m); };   // n lẻ: bỏ số chính giữa
+const q1 = a => med(half(a, false)), q3 = a => med(half(a, true));
+const range = a => Math.max(...a) - Math.min(...a);
+const vari = a => { const m = mean(a); return sum(a.map(v => (v - m) ** 2)) / a.length; };
+const modes = a => { const c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); const m = Math.max(...Object.values(c)); return m === 1 ? [] : Object.keys(c).filter(k => c[k] === m).map(Number); };
+const outs = a => { const d = q3(a) - q1(a); return a.filter(v => v > q3(a) + 1.5 * d || v < q1(a) - 1.5 * d); };
+const eq = (p, q) => Math.abs(p - q) < 1e-9;
+const num = v => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? "" : "\\approx ") + fmt(v, 2);
+const same = v => num(v).startsWith("\\") ? num(v) : "= " + num(v);
+
+/* mỗi đại lượng: tên, ký hiệu, cách tính, lời giải trên mẫu đã xếp */
+const Q = {
+  mean: { n: "Số trung bình", s: "\\overline{x}", f: mean, ex: a => `\\overline{x} = \\dfrac{${srt(a).join(" + ")}}{${a.length}} = \\dfrac{${sum(a)}}{${a.length}} ${same(mean(a))}` },
+  med: { n: "Trung vị", s: "M_e", f: med, ex: a => { const s = srt(a), m = s.length >> 1; return s.length % 2 ? `M_e = ${s[m]}` : `M_e = \\dfrac{${s[m - 1]} + ${s[m]}}{2} = ${num(med(a))}`; }, say: a => a.length % 2 ? `(số đứng giữa của ${a.length} số đã xếp)` : "(trung bình cộng của hai số đứng giữa)" },
+  mode: { n: "Mốt", s: "M_o", f: a => modes(a).length === 1 ? modes(a)[0] : NaN, show: a => modes(a).length ? modes(a).join(" và ") : "không có", ex: a => `M_o = ${modes(a)[0]}`, say: () => "(giá trị xuất hiện nhiều nhất)" },
+  range: { n: "Khoảng biến thiên", s: "R", f: range, ex: a => `R = ${Math.max(...a)} - ${Math.min(...a)} = ${range(a)}` },
+  q1: { n: "Tứ phân vị thứ nhất", s: "Q_1", f: q1, ex: a => `Q_1 = ${num(q1(a))}`, say: a => `(trung vị của nửa trái: ${half(a).join("; ")})` },
+  q3: { n: "Tứ phân vị thứ ba", s: "Q_3", f: q3, ex: a => `Q_3 = ${num(q3(a))}`, say: a => `(trung vị của nửa phải: ${half(a, true).join("; ")})` },
+  vari: { n: "Phương sai", s: "s^2", f: vari, ex: a => { const m = mean(a), c = {}; a.forEach(v => c[v] = (c[v] || 0) + 1); return `s^2 = \\dfrac{1}{${a.length}}[${Object.keys(c).map(k => `${c[k] > 1 ? c[k] + " \\cdot " : ""}(${k} - ${num(m)})^2`).join(" + ")}] ${same(vari(a))}`; } },
+  outs: { n: "Số giá trị bất thường", f: a => outs(a).length, ex: a => { const d = q3(a) - q1(a); return `\\Delta_Q = ${num(q3(a))} - ${num(q1(a))} = ${num(d)},\\ Q_1 - 1{,}5\\Delta_Q = ${num(q1(a) - 1.5 * d).replace("-", "{-}")},\\ Q_3 + 1{,}5\\Delta_Q = ${num(q3(a) + 1.5 * d)}`; }, say: a => outs(a).length ? `, giá trị bất thường: ${outs(a).join("; ")}` : ", không có giá trị bất thường" }
+};
+const shown = (k, a) => Q[k].show ? Q[k].show(a) : fmt(Q[k].f(a), 2);
+const fits = (goal, a) => Object.keys(goal).every(k => eq(Q[k].f(a), goal[k]));
+
+/* ---- các đơn hàng: n số liệu, đại lượng cần đạt, điều kiện để đề đẹp ---- */
+const rnd = n => srt(Array.from({ length: n }, () => rand(0, 10)));
+const int = Number.isInteger;
+const until = (make, good) => { for (let t = 0; t < 50000; t++) { const a = make(); if (good(a)) return a; } throw new Error("Không tạo được đề"); };
+const ORDERS = [
+  { n: 5, keys: ["mean", "med"], good: a => int(mean(a)) && !eq(mean(a), med(a)) && Math.abs(mean(a) - med(a)) <= 2, ask: askChange },
+  { n: 6, keys: ["med", "mode"], good: a => modes(a).length === 1 && !eq(modes(a)[0], med(a)) && !int(med(a)), ask: askEven },
+  { n: 5, keys: ["range", "mean"], good: a => int(mean(a)) && range(a) >= 4 && range(a) <= 8, ask: askShift },
+  { n: 6, keys: ["mean", "med", "mode"], good: a => int(mean(a)) && modes(a).length === 1 && int(med(a)) && new Set([mean(a), med(a), modes(a)[0]]).size === 3, ask: askSkew },
+  { n: 7, keys: ["q1", "med", "q3"], good: a => q1(a) < med(a) && med(a) < q3(a) && q1(a) > 0 && q3(a) < 10, ask: askQuart },
+  { n: 5, keys: ["mean", "vari"], good: a => int(mean(a)) && int(vari(a)) && vari(a) >= 1 && vari(a) <= 8 && mean(a) >= 3 && mean(a) <= 7, ask: askSpread },
+  { n: 7, keys: ["med", "outs"], good: a => outs(a).length === 1 && med(a) >= 3 && med(a) <= 7 && q3(a) > q1(a), ask: askOut }
+];
+function makeOrder(o) {
+  const sample = until(() => rnd(o.n), o.good), goal = Object.fromEntries(o.keys.map(k => [k, Q[k].f(sample)]));
+  const start = until(() => rnd(o.n), a => !fits(goal, a) && o.keys.filter(k => eq(Q[k].f(a), goal[k])).length === 0);
+  return { ...o, sample, goal, start, pre: o.ask() };
+}
+const list = a => `$${a.join(";\\ ")}$`;
+function askChange() {
+  const a = until(() => rnd(5), s => new Set(s).size === 5 && s[4] < 9 && s[0] > 0), i = pick([0, 2, 4, 4]), b = a.slice(); b[i] = i === 0 ? a[0] - 1 : i === 4 ? 10 : a[2] + (a[3] > a[2] + 1 ? 1 : a[1] < a[2] - 1 ? -1 : 1);
+  const both = !eq(med(a), med(b));
+  return { q: `Mẫu số liệu ${list(a)}. Sửa số $${a[i]}$ thành $${b[i]}$ thì đại lượng nào thay đổi?`, o: ["Chỉ số trung bình", "Chỉ trung vị", "Cả số trung bình và trung vị"], c: both ? 2 : 0,
+    w: `Tổng thay đổi nên số trung bình thay đổi. Mẫu mới xếp lại là ${list(srt(b))}, số đứng giữa ${both ? `đổi từ $${med(a)}$ thành $${med(b)}$` : `vẫn là $${med(a)}$`}.` };
+}
+function askEven() {
+  const a = until(() => rnd(6), s => s[3] - s[2] >= 2), c = med(a);
+  const o = shuffle([c, a[2], a[3]]);
+  return { q: `Mẫu số liệu đã xếp: ${list(a)}. Trung vị bằng bao nhiêu?`, o: o.map(v => `$${fmt(v, 1)}$`), c: o.indexOf(c), w: `Mẫu có 6 số nên trung vị là trung bình cộng của số thứ ba và số thứ tư: $\\dfrac{${a[2]} + ${a[3]}}{2} = ${fmt(c, 1)}$.` };
+}
+function askShift() {
+  const k = rand(2, 4);
+  return { q: `Cộng thêm $${k}$ vào mọi số của một mẫu số liệu. Khoảng biến thiên thay đổi thế nào?`, o: ["Không đổi", `Tăng thêm $${k}$`, `Gấp $${k}$ lần`], c: 0, w: `Số lớn nhất và số nhỏ nhất cùng tăng $${k}$ nên hiệu của chúng không đổi.` };
+}
+function askSkew() {
+  const a = until(() => rnd(6), s => Math.abs(mean(s) - med(s)) > 0.9), up = mean(a) > med(a);
+  return { q: `Không tính chính xác, hãy đoán: trong mẫu ${list(a)}, số trung bình so với trung vị thế nào?`, o: ["Lớn hơn trung vị", "Nhỏ hơn trung vị", "Bằng trung vị"], c: up ? 0 : 1, w: `Các số ${up ? "lớn kéo số trung bình lên" : "nhỏ kéo số trung bình xuống"}: $\\overline{x} ${same(mean(a))}$, còn $M_e = ${fmt(med(a), 1)}$.` };
+}
+function askQuart() {
+  const a = until(() => rnd(7), s => s[1] < s[2] && s[2] < s[3]), c = a[1], o = shuffle([a[1], (a[1] + a[2]) / 2, a[2]]);
+  return { q: `Mẫu 7 số đã xếp: ${list(a)}. Tứ phân vị thứ nhất $Q_1$ bằng bao nhiêu?`, o: o.map(v => `$${fmt(v, 1)}$`), c: o.indexOf(c), w: `Mẫu có số lẻ số liệu nên bỏ trung vị $${a[3]}$ ra ngoài. Nửa trái là ${list(a.slice(0, 3))}, có trung vị $${a[1]}$.` };
+}
+function askSpread() {
+  const m = rand(4, 6), t = rand(3, 4), A = [m - 1, m - 1, m, m + 1, m + 1], Z = [m - t, m - t, m, m + t, m + t], sw = Math.random() < 0.5;
+  return { q: `Mẫu A: ${list(sw ? Z : A)}. Mẫu B: ${list(sw ? A : Z)}. Hai mẫu có cùng số trung bình $${m}$. Mẫu nào có độ lệch chuẩn lớn hơn?`, o: ["Mẫu A", "Mẫu B", "Bằng nhau"], c: sw ? 0 : 1, w: `Các số của mẫu ${sw ? "A" : "B"} nằm xa số trung bình hơn nên độ lệch chuẩn lớn hơn.` };
+}
+function askOut() {
+  const a = rand(3, 5), d = 2, b = a + d, lim = b + 3, v = pick([lim - 1, lim + 1]);
+  return { q: `Một mẫu số liệu có $Q_1 = ${a}$, $Q_3 = ${b}$. Số $${v}$ trong mẫu có phải giá trị bất thường không?`, o: ["Có", "Không"], c: v > lim ? 0 : 1, w: `$\\Delta_Q = ${d}$, $Q_3 + 1,5\\Delta_Q = ${lim}$. Vì $${v} ${v > lim ? ">" : "<"} ${lim}$ nên $${v}$ ${v > lim ? "là" : "không phải"} giá trị bất thường.` };
+}
+
+/* ---- trục số ---- */
+const NS = "http://www.w3.org/2000/svg", W = 42, X0 = 30, BASE = 206, DY = 25, px = v => X0 + v * W;
+function mk(p, t, at, txt) { const n = document.createElementNS(NS, t); for (const k in at) n.setAttribute(k, at[k]); if (txt !== undefined) n.textContent = txt; p.append(n); return n; }
+let pos = [];
+function draw() {
+  const svg = $("dots"); svg.removeAttribute("hidden"); svg.replaceChildren(); pos = [];
+  mk(svg, "path", { d: `M8 ${BASE}H472`, stroke: "#6f8d7f", "stroke-width": 2 });
+  for (let v = 0; v <= 10; v++) { mk(svg, "path", { d: `M${px(v)} ${BASE - 5}V${BASE + 5}`, stroke: "#6f8d7f", "stroke-width": 2 }); mk(svg, "text", { x: px(v), y: BASE + 27, "text-anchor": "middle", class: "m", "font-size": 19, fill: "#18332e" }, v); }
+  const h = {};
+  const order = data.map((_, i) => i).sort((i, j) => (i === sel) - (j === sel));          // chấm đang chọn nằm trên cùng cột
+  order.forEach(i => {
+    const v = data[i], k = h[v] = (h[v] || 0) + 1, cy = BASE - 16 - (k - 1) * DY; pos[i] = [px(v), cy];
+    mk(svg, "circle", { cx: px(v), cy, r: 11, fill: i === sel ? "#b36520" : "#17483c", stroke: "#fff", "stroke-width": 1.5 });
+  });
+  if (sel >= 0) mk(svg, "circle", { cx: pos[sel][0], cy: pos[sel][1], r: 14.5, fill: "none", stroke: "#b36520", "stroke-width": 2 });
+  const d = $("now"); if (d) d.textContent = srt(data).join("; ");
+}
+let drag = false;
+const at = e => { const r = $("dots").getBoundingClientRect(), k = 480 / r.width; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
+const col = x => Math.max(0, Math.min(10, Math.round((x - X0) / W)));
+$("dots").addEventListener("pointerdown", e => {
+  if (!live) return; const [x, y] = at(e);
+  const i = pos.findIndex(p => Math.hypot(p[0] - x, p[1] - y) < 15);
+  if (i >= 0) { sel = i; drag = true; $("dots").setPointerCapture(e.pointerId); } else if (sel >= 0) data[sel] = col(x);
+  draw();
+});
+$("dots").addEventListener("pointermove", e => { if (!drag || !live) return; const v = col(at(e)[0]); if (v !== data[sel]) { data[sel] = v; draw(); } });
+["pointerup", "pointercancel"].forEach(t => $("dots").addEventListener(t, () => { drag = false; }));
+const nudge = d => { data[sel] = Math.max(0, Math.min(10, data[sel] + d)); draw(); };
+const cycle = d => { sel = (sel + d + data.length) % data.length; draw(); };
+
+/* ---- lượt chơi ---- */
+let rounds = [], idx = 0, score = 0, mistakes = [], tries = 0, cur, data = [], sel = -1, live = false;
+const hud = () => { $("hRound").textContent = `Đơn ${idx + 1} / ${rounds.length}`; $("hScore").textContent = `Điểm: ${score}`; };
+function startRound() {
+  cur = rounds[idx]; tries = 0; live = false; hud(); $("prog").style.width = idx / rounds.length * 100 + "%";
+  ["fb", "exp", "area"].forEach(i => $(i).replaceChildren()); $("next").hidden = true; $("dots").setAttribute("hidden", "");
+  SM.steps($("stepper"), STEPS, 0); const p = cur.pre;
+  $("question").innerHTML = `<b>Dự đoán:</b> ${p.q}`;
+  const box = el("div", "opts");
+  p.o.forEach((t, i) => {
+    const b = el("button", "opt", t); box.append(b);
+    b.onclick = () => {
+      const ok = i === p.c; SM.beep(ok); if (ok) score++; hud();
+      [...box.children].forEach((c, j) => { c.disabled = true; if (j === p.c) c.classList.add("right"); else if (j === i) c.classList.add("wrong"); });
+      if (!ok) mistakes.push(`Đơn ${idx + 1}: ${p.w}`);
+      $("fb").replaceChildren(el("div", "fb " + (ok ? "ok" : "no"), p.w));
+      const go = el("button", "btn", "Xếp số liệu"); go.onclick = build; $("fb").append(go); go.focus({ preventScroll: true });
+    };
+  });
+  $("area").replaceChildren(box);
+}
+const goalHTML = () => `<ul class="goal">${cur.keys.map(k => `<li>${Q[k].n}${Q[k].s ? ` $${Q[k].s} = ${fmt(cur.goal[k], 2)}$` : `: ${cur.goal[k]}`}</li>`).join("")}</ul>`;
+function build() {
+  SM.steps($("stepper"), STEPS, 1); $("fb").replaceChildren(); data = cur.start.slice(); sel = 0; live = true;
+  $("question").innerHTML = `<b>Đơn hàng:</b> dời các chấm để mẫu số liệu có${goalHTML()}`;
+  const a = el("div"); a.innerHTML = `<p class="data">Mẫu đang có: <b id="now"></b></p><p class="muted">Kéo chấm, hoặc bấm vào chấm rồi bấm vị trí mới.</p>
+    <div class="move"><button class="btn ghost" id="other">Chấm khác</button><button class="btn ghost" id="dec">Bớt 1</button><button class="btn ghost" id="inc">Thêm 1</button></div>
+    <button class="btn" id="check">Kiểm tra (còn 3 lần)</button>`;
+  $("area").replaceChildren(a); draw();
+  $("other").onclick = () => cycle(1); $("dec").onclick = () => nudge(-1); $("inc").onclick = () => nudge(1); $("check").onclick = check;
+}
+const table = a => `<table class="cmp"><thead><tr><th>Đại lượng</th><th>Cần</th><th>Em có</th></tr></thead><tbody>${cur.keys.map(k => { const g = eq(Q[k].f(a), cur.goal[k]); return `<tr><td>${Q[k].n}</td><td>${fmt(cur.goal[k], 2)}</td><td class="${g ? "y" : "n"}">${shown(k, a)} (${g ? "đạt" : "chưa đạt"})</td></tr>`; }).join("")}</tbody></table>`;
+function check() {
+  tries++; const ok = fits(cur.goal, data); SM.beep(ok);
+  if (ok || tries === 3) return finish(ok ? 4 - tries : 0, ok);
+  $("check").textContent = `Kiểm tra (còn ${3 - tries} lần)`;
+  $("fb").replaceChildren(el("div", "fb no", table(data) + hint()));
+}
+function hint() {
+  const g = cur.goal, bad = k => k in g && !eq(Q[k].f(data), g[k]);
+  if (bad("mean")) return `Số trung bình bằng ${fmt(g.mean)} thì tổng ${cur.n} số phải bằng ${cur.n * g.mean}. Tổng hiện tại là ${sum(data)}.`;
+  if (bad("med")) return cur.n % 2 ? `Trung vị là số thứ ${(cur.n + 1) / 2} sau khi xếp thứ tự.` : `Hai số đứng giữa phải có tổng bằng ${fmt(2 * g.med)}.`;
+  if (bad("mode")) return `Số ${g.mode} phải xuất hiện nhiều hơn mọi số khác.`;
+  if (bad("range")) return `Số lớn nhất trừ số nhỏ nhất phải bằng ${g.range}.`;
+  if (bad("q1") || bad("q3")) return "Bỏ số đứng giữa, còn 3 số bên trái và 3 số bên phải. Trung vị của mỗi nửa là một tứ phân vị.";
+  if (bad("vari")) return `Tổng bình phương độ lệch so với ${fmt(g.mean)} phải bằng ${cur.n * g.vari}. Hiện tại tổng đó là ${fmt(cur.n * vari(data))}.`;
+  return "Để có giá trị bất thường, xếp các chấm còn lại sát nhau và đưa một chấm ra xa.";
+}
+function finish(pts, ok) {
+  live = false; SM.steps($("stepper"), STEPS, 2); score += pts; hud(); const mine = data.slice();
+  if (!ok) data = cur.sample.slice(); sel = -1;
+  $("area").replaceChildren(el("p", "data", `${ok ? "Mẫu của em" : "Một mẫu đúng yêu cầu"}: <b>${srt(data).join("; ")}</b>`)); draw();
+  $("fb").replaceChildren(el("div", "fb " + (ok ? "ok" : "no"), ok ? `Đúng đơn hàng, được ${pts} điểm.` : table(mine) + "Đã hết lượt. Hình trên là một mẫu đúng yêu cầu."));
+  $("exp").replaceChildren(el("div", "exp", `<div><b>Lời giải</b> cho mẫu ${list(srt(data))}</div>` + cur.keys.map(k => `<div>${Q[k].n}: $${Q[k].ex(data)}$${Q[k].say ? Q[k].say(data).replace(/^\(/, " (") : ""}.</div>`).join("")));
+  if (!ok) mistakes.push(`Đơn ${idx + 1}: ${cur.keys.map(k => `${Q[k].n.toLowerCase()} bằng ${fmt(cur.goal[k], 2)}`).join(", ")}. Một đáp án: ${list(cur.sample)}.`);
+  $("next").hidden = false; $("next").textContent = idx === rounds.length - 1 ? "Xem kết quả" : "Đơn tiếp theo"; $("next").focus({ preventScroll: true });
+}
+$("next").onclick = () => {
+  if (++idx < rounds.length) { startRound(); window.scrollTo(0, 0); return; }
+  $("prog").style.width = "100%"; const max = rounds.length * 4;
+  SM.end({ id: "xuong-so-lieu", title: "Giao xong đơn hàng", score, max, stars: SM.starsFor(score / max), mistakes, again: begin });
+};
+function begin() { rounds = ORDERS.map(makeOrder); idx = 0; score = 0; mistakes = []; $("intro").hidden = true; $("play").hidden = false; startRound(); window.scrollTo(0, 0); }
+$("start").onclick = begin;
+</script></body></html>
