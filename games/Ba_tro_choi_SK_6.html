@@ -1,23 +1,51 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ba trò chơi · SK_6</title><style>
-body{margin:0;background:#eef5ee;color:#173b32;font:18px/1.55 'Segoe UI',sans-serif}main{max-width:860px;margin:auto;padding:24px}h1{font-size:2.2rem;line-height:1.1}section{background:white;padding:22px;border-radius:14px;margin-top:16px}button,select,input{font:inherit;padding:7px 12px;border:1px solid #89a99d;border-radius:7px;background:white;color:#173b32}button{cursor:pointer}button.primary{background:#17483c;color:white}button:disabled{opacity:.55}a{color:#17483c}nav{display:flex;flex-wrap:wrap;gap:8px}label{display:block;margin:10px 0}input{width:8em}output{display:block;font-weight:600}.board{font:600 1.15rem 'Segoe UI',sans-serif;color:#225647}small{display:block}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b36520}
-</style><main><h1>Thử thách Toán 10</h1><p>SK_6 · Trường THPT Đức Linh · bản 2</p>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ba trò chơi · SK_6</title><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/katex/katex.min.css"><style>
+button,input,select{font:inherit;color:var(--ink)}
+button{cursor:pointer;border:1px solid var(--edge);border-radius:6px;padding:9px 15px;min-height:44px;background:#fff}
+button:hover:not(:disabled){border-color:var(--green);background:var(--tint)}
+button:disabled{cursor:default;color:var(--muted);border-color:var(--line)}
+button.action,button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+button.action:hover:not(:disabled),button.primary:hover:not(:disabled){background:var(--green-d)}
+button.action:disabled,button.primary:disabled{opacity:.5;color:#fff}
+input,select{background:#fff;border:1px solid var(--edge);border-radius:6px;padding:8px 10px;min-height:44px}
+header{background:var(--green);color:#fff;padding:16px max(18px,calc((100% - 824px)/2)) 24px}
+header a{color:#fff;display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45)}
+header a:focus-visible{outline-color:#fff}
+header p{margin:0;color:#d5e5d8;font-size:.95rem}
+h1{margin:4px 0;font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid var(--line);margin-bottom:18px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 0;color:var(--muted);margin-bottom:-1px}
+nav button:hover:not(:disabled){background:none;color:var(--green)}
+nav button[aria-current=true]{color:var(--green);font-weight:600;border-color:var(--green)}
+main{max-width:860px;margin:auto;padding:14px 18px 36px}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,28px)}
+h2{margin:0 0 8px;font-size:1.4rem;line-height:1.3}
+p{margin:8px 0 14px;max-width:72ch}
+label{display:block;margin:12px 0}input{width:8em}
+output{display:block;margin:12px 0}output:empty{display:none}
+.board{font-size:1.2rem}.board:empty{display:none}
+a{color:var(--green)}header a{color:#fff}
+small{display:block;font-size:.95rem;color:var(--muted)}
+</style><header><a href="../index.html">Trang chủ</a><h1>Thử thách Toán 10</h1><p>SK_6 · Trường THPT Đức Linh · bản 2</p></header><main>
 <nav><button data-mode="rescue">Mở khóa trạm cứu hộ</button><button data-mode="errors">Bắt lỗi máy đo</button><button data-mode="rule">Đoán quy tắc bí mật</button></nav>
 <section><h2 id="title"></h2><p id="prompt"></p><p class="board" id="board"></p><div id="fields"></div><p id="link" hidden><a href="SK_6_Mo_phong_Tro_choi_Toan10.html" target="_blank" rel="noopener">Mở mô phỏng để kiểm tra</a></p><output id="message" aria-live="polite"></output><p><button id="check" class="primary">Chốt dự đoán</button> <button id="next" hidden>Lượt tiếp theo</button> <button id="reset">Chơi lại</button></p><small id="score"></small></section></main>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/math.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const games={
  rescue:{name:"Mở khóa trạm cứu hộ",items:[
- ["Trạm 1 · Kiểm danh","20 em biết sơ cứu, 17 em biết đọc bản đồ, 8 em biết cả hai. Có bao nhiêu em biết ít nhất một kỹ năng?",[["Số học sinh",29]],"20 + 17 − 8 = 29. Trừ 8 vì các em này đã được đếm hai lần."],
- ["Trạm 2 · Qua suối","AB = 5 km, AC = 7 km, góc A = 60°. Trên mô phỏng 1 cm ứng với 1 km. Ghi dự đoán BC (đến 0,1 km) và căn cứ vào phiếu trước khi mở mô phỏng.",[["BC dự đoán (km)",6.2,6]],"BC² = 25 + 49 − 2·5·7·cos 60° = 39, BC = √39 ≈ 6,24 km. So sánh dự đoán ban đầu của đội với kết quả và ghi vào phiếu."],
- ["Trạm 3 · Điều khiển thiết bị","u = (3; 4). Thiết bị cần đi 6 ô sang trái và 8 ô xuống dưới. Hãy tìm k trong v = ku và độ dài của v.",[["Hệ số k",-2],["Độ dài",10]],"k = −2 đổi hướng, độ dài bằng 2 × 5 = 10."]]},
+ ["Trạm 1, Kiểm danh","20 em biết sơ cứu, 17 em biết đọc bản đồ, 8 em biết cả hai. Có bao nhiêu em biết ít nhất một kỹ năng?",[["Số học sinh",29]],"$20 + 17 - 8 = 29$. Trừ 8 vì các em này đã được đếm hai lần."],
+ ["Trạm 2, Qua suối","$AB = 5$ km, $AC = 7$ km, góc $A = 60^\\circ$. Trên mô phỏng 1 cm ứng với 1 km. Ghi dự đoán $BC$ (đến 0,1 km) và căn cứ vào phiếu trước khi mở mô phỏng.",[["BC dự đoán (km)",6.2,6]],"$BC^2 = 25 + 49 - 2 \\cdot 5 \\cdot 7 \\cdot \\cos 60^\\circ = 39$, $BC = \\sqrt{39} \\approx 6,24$ km. So sánh dự đoán ban đầu của đội với kết quả và ghi vào phiếu."],
+ ["Trạm 3, Điều khiển thiết bị","$\\vec{u} = (3; 4)$. Thiết bị cần đi 6 ô sang trái và 8 ô xuống dưới. Hãy tìm $k$ trong $\\vec{v} = k\\vec{u}$ và độ dài của $\\vec{v}$.",[["Hệ số $k$",-2],["Độ dài",10]],"$k = -2$ đổi hướng, độ dài bằng $2 \\cdot 5 = 10$."]]},
  errors:{name:"Bắt lỗi máy đo",items:[
- ["Báo cáo 1","AB = 5 cm, AC = 7 cm, góc A = 60°. Bạn đo từ vạch 1,0 đến 7,2 rồi báo BC = 7,2 cm. Hãy sửa số đo.",[["Số đo đúng (cm)",6.2,.051]],"Lấy số đọc cuối trừ số đọc đầu: 7,2 − 1,0 = 6,2 cm."],
- ["Báo cáo 2","Hai cạnh từ A dài 5 và 7 cm. Góc giữa hai cạnh là 60°. Bạn dùng cos 120° nên báo √109 cm. Hãy sửa kết quả đến 0,1 cm.",[["BC (cm)",6.2,.051]],"Phải dùng góc xen giữa 60°. BC = √39 ≈ 6,2 cm."],
- ["Báo cáo 3","Hai bạn đo 6,1 cm và 6,5 cm. Tính chênh lệch hai lần đo để quyết định có cần đo lại theo ngưỡng 0,2 cm hay không.",[["Chênh lệch (cm)",.4,.001]],"0,4 cm > 0,2 cm. Kiểm tra vạch 0 và hai đầu đoạn trước khi đo lại."]]},
+ ["Báo cáo 1","$AB = 5$ cm, $AC = 7$ cm, góc $A = 60^\\circ$. Bạn đo từ vạch 1,0 đến 7,2 rồi báo $BC = 7,2$ cm. Hãy sửa số đo.",[["Số đo đúng (cm)",6.2,.051]],"Lấy số đọc cuối trừ số đọc đầu: $7,2 - 1,0 = 6,2$ cm."],
+ ["Báo cáo 2","Hai cạnh từ $A$ dài 5 và 7 cm. Góc giữa hai cạnh là $60^\\circ$. Bạn dùng $\\cos 120^\\circ$ nên báo $\\sqrt{109}$ cm. Hãy sửa kết quả đến 0,1 cm.",[["BC (cm)",6.2,.051]],"Phải dùng góc xen giữa $60^\\circ$. $BC = \\sqrt{39} \\approx 6,2$ cm."],
+ ["Báo cáo 3","Hai bạn đo 6,1 cm và 6,5 cm. Tính chênh lệch hai lần đo để quyết định có cần đo lại theo ngưỡng 0,2 cm hay không.",[["Chênh lệch (cm)",.4,.001]],"$0,4 > 0,2$ nên cần đo lại. Kiểm tra vạch 0 và hai đầu đoạn trước khi đo lại."]]},
  rule:{name:"Đoán quy tắc bí mật",items:[
- ["Lượt 1","Tìm k sao cho v = ku. Nêu dấu của k dựa vào hướng.",[["Hệ số k",-2]],"Ngược hướng, dài gấp đôi nên k = −2.","u = (3; 0)    v = (−6; 0)"],
- ["Lượt 2","Tìm k rồi giải thích dựa vào hai tọa độ.",[["Hệ số k",.5]],"Cùng hướng, dài bằng một nửa nên k = 1/2.","u = (3; 4)    v = (1,5; 2)"],
- ["Lượt 3","Tìm k. Sau đó tự chọn một k khác để đố bạn.",[["Hệ số k",0]],"u khác vectơ không. Để v bằng vectơ không cần k = 0.","u = (3; 4)    v = (0; 0)"]]}
+ ["Lượt 1","Tìm $k$ sao cho $\\vec{v} = k\\vec{u}$. Nêu dấu của $k$ dựa vào hướng.",[["Hệ số $k$",-2]],"Ngược hướng, dài gấp đôi nên $k = -2$.","$\\vec{u} = (3; 0)$, $\\vec{v} = (-6; 0)$"],
+ ["Lượt 2","Tìm $k$ rồi giải thích dựa vào hai tọa độ.",[["Hệ số $k$",.5]],"Cùng hướng, dài bằng một nửa nên $k = \\dfrac12$.","$\\vec{u} = (3; 4)$, $\\vec{v} = (1,5; 2)$"],
+ ["Lượt 3","Tìm $k$. Sau đó tự chọn một $k$ khác để đố bạn.",[["Hệ số $k$",0]],"$\\vec{u}$ khác vectơ không. Để $\\vec{v}$ bằng vectơ không cần $k = 0$.","$\\vec{u} = (3; 4)$, $\\vec{v} = (0; 0)$"]]}
 };
 let mode="rescue",index=0,points=0,stage=0;
 function fields(items){
@@ -27,7 +55,7 @@ function fields(items){
 function render(){
  const game=games[mode], item=game.items[index];stage=0;
  $("title").textContent=game.name;
- $("prompt").textContent=item?item[0]+" — "+item[1]:"Đã hoàn thành. Đổi trò hoặc chơi lại.";
+ $("prompt").textContent=item?item[0]+". "+item[1]:"Đã hoàn thành. Đổi trò hoặc chơi lại.";
  $("board").textContent=item?.[4]??"";
  $("message").textContent="";$("link").hidden=true;$("check").hidden=!item;$("check").disabled=false;$("check").textContent="Chốt dự đoán";$("next").hidden=true;
  fields(item?.[2]??[]);
@@ -43,7 +71,7 @@ function check(){
   $("link").hidden=false;
   if(mode==="rescue"&&index===1){
    stage=1;fields([["Số đọc trên thước (km)"],["Độ lệch tuyệt đối (km)"]]);
-   $("message").textContent="Dự đoán đã chốt: "+values[0].toLocaleString("vi-VN")+" km. Kết quả tính theo định lý côsin là √39 ≈ 6,24 km. Bật thước tại góc 60°, chọn B và C rồi ghi số đọc và độ lệch so với 6,24 km.";
+   $("message").textContent="Dự đoán đã chốt: "+values[0].toLocaleString("vi-VN")+" km. Kết quả tính theo định lý côsin là $\\sqrt{39} \\approx 6,24$ km. Bật thước tại góc $60^\\circ$, chọn $B$ và $C$ rồi ghi số đọc và độ lệch so với 6,24 km.";
    $("check").textContent="Kiểm tra số đo";return;
   }
  }
@@ -54,6 +82,8 @@ function check(){
  $("message").textContent=item[3];$("check").disabled=true;$("next").hidden=false;$("next").focus();
 }
 function begin(){index=0;points=0;render()}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;begin()});
+function marks(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current",String(b.dataset.mode===mode)))}
+marks();
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;marks();begin()});
 $("reset").onclick=begin;$("check").onclick=check;$("next").onclick=()=>{index++;render()};begin();
 </script></html>

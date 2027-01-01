@@ -8,166 +8,201 @@
 <meta name="theme-color" content="#17483c">
 <meta property="og:title" content="Games Toán 10">
 <meta property="og:description" content="Học Toán 10 qua trò chơi và mô phỏng: tập hợp, hệ thức lượng, vectơ.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317483c'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Segoe UI,Arial' font-weight='700' fill='%23efc565' text-anchor='middle'%3E10%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2317483c'/%3E%3Cpath d='M12 48h40L24 14z' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
 <style>
-:root{
-  --bg:#f0f5ef;--card:#ffffff;--ink:#18332e;--muted:#4d6b62;--line:#cddbd1;
-  --green:#17483c;--green2:#286c89;--accent:#efc565;--orange:#b36520;
-  --t-logic:#d3e8d6;--t-tri:#fbe6c9;--t-vec:#cfe3ef;--t-all:#e8e1f3;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
-a{color:inherit}
-.hero{background:var(--green);color:#fff;padding:36px 16px 64px;position:relative;overflow:hidden}
-.hero::after{content:"x² + y² · √39 · k·u · A ∩ B · cos 60° · {1; 2; 3}";position:absolute;right:-20px;bottom:10px;font-size:clamp(1rem,3vw,1.6rem);opacity:.12;white-space:nowrap;letter-spacing:.05em}
-.wrap{max-width:1080px;margin:auto}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:#c9e5c9;margin:0}
-.logo{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:1.1rem}
-h1{font-size:clamp(2.2rem,7vw,3.6rem);line-height:1.05;margin:16px 0 10px}
-h1 span{color:var(--accent)}
-.lead{max-width:640px;margin:0;color:#e4f1e4;font-size:1.08rem}
-main{max-width:1080px;margin:-36px auto 0;padding:0 16px 32px;position:relative}
-.filters{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 6px 18px rgba(23,72,60,.08)}
-.filters b{margin-right:4px;font-size:.95rem;color:var(--muted)}
-.chip{font:inherit;font-size:.95rem;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:40px}
-.chip[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
-.chip:focus-visible,.card a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-h2{font-size:1.4rem;margin:28px 0 12px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,72,60,.12)}
-.thumb{height:92px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:2.4rem}
-.thumb .kind{font-size:.8rem;font-weight:700;background:rgba(255,255,255,.75);color:var(--green);padding:3px 10px;border-radius:999px;letter-spacing:.03em;text-transform:uppercase}
-.body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h3{margin:0;font-size:1.15rem;line-height:1.3}
-.card p{margin:0;color:var(--muted);font-size:.97rem}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
-.tag{font-size:.8rem;padding:2px 9px;border-radius:999px;background:#edf5ed;color:var(--green)}
-.go{margin-top:auto;padding-top:8px}
-.go a{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;padding:10px 16px;border-radius:10px;min-height:44px}
-.go a:hover{background:#0f3a30}
-.empty{color:var(--muted)}
-.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:6px}
-.tip{background:#fff;border:1px dashed #9ab2a4;border-radius:14px;padding:14px 16px}
-.tip b{display:block;margin-bottom:4px}
-footer{text-align:center;color:var(--muted);font-size:.9rem;padding:20px 16px 32px}
-@media (max-width:520px){.hero{padding:26px 16px 58px}.thumb{height:76px;font-size:2rem}.filters b{width:100%}}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.hero{background:var(--green);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;align-items:center;padding-top:36px;padding-bottom:36px}
+h1{font-size:clamp(2.3rem,5.4vw,3.5rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 16px}
+.lead{margin:0;max-width:44ch;font-size:1.08rem;color:#e2ede4}
+/* bảng xanh: phấn trắng là dữ kiện, phấn vàng là đại lượng cần tìm */
+.board{margin:0}
+.board>svg{display:block;width:100%;height:auto}
+.board text{font-family:var(--math);fill:#fff;font-size:19px;text-anchor:middle}
+.board .ask{fill:#f3d78c}
+.board label{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:12px;align-items:center;min-height:44px}
+.board input{accent-color:#fff;width:100%;min-height:32px}
+.board input:focus-visible{outline-color:#fff}
+.board output{text-align:right;font-variant-numeric:tabular-nums}
+.board p{margin:4px 0 0;color:#e2ede4;min-height:1.6em}
+main.wrap{padding-top:20px;padding-bottom:56px}
+.filters{display:flex;gap:0 26px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+.filters button{font:inherit;color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 0;min-height:48px;cursor:pointer}
+.filters button:hover{color:var(--green)}
+.filters button[aria-pressed=true]{color:var(--green);font-weight:600;border-color:var(--green)}
+#stars{margin:14px 0 0;color:var(--muted);font-size:.95rem}
+h2{font-size:1.6rem;letter-spacing:-.015em;line-height:1.25;margin:44px 0 8px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.item{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr);gap:20px;align-items:start;padding:22px 0;border-top:1px solid var(--line)}
+.item>svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px;display:block}
+.item:hover>svg{border-color:var(--green)}
+h3{margin:0 0 4px;font-size:1.14rem;line-height:1.35}
+h3 a{color:var(--ink);text-decoration:none}
+h3 a::after{content:"";position:absolute;inset:0}
+.item:hover h3 a{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.item p{margin:0;font-size:.97rem;line-height:1.55}
+.item .meta{color:var(--muted);font-size:.9rem;margin-top:6px}
+.rec{display:flex;align-items:center;gap:3px;margin-top:6px;font-size:.9rem;color:var(--green);font-weight:600}
+.rec svg{width:17px;height:17px;background:none;border:0;fill:currentColor;stroke:currentColor}
+.rec svg.off{fill:none;stroke:var(--edge)}
+.rec span{margin-left:6px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 48px;padding:0;margin:0;list-style-position:inside}
+.how li{border-top:1px solid var(--line);padding-top:16px}
+.how li::marker{font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.95rem;padding:22px 0 32px}
+footer p{margin:0}
+/* nét vẽ của hình nhỏ: s nét chính, t nét phụ, f nền, q đại lượng cần tìm */
+.item .s{fill:none;stroke:var(--green);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.item .t{fill:none;stroke:#b9cfc0;stroke-width:1.2}
+.item .f{fill:#dbe8de;stroke:none}
+.item .q{fill:none;stroke:var(--orange);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.item .qf{fill:var(--orange)}.item .sf{fill:var(--green)}
+.item>svg text{font-family:var(--math);font-size:15px;fill:var(--ink);text-anchor:middle}
+.item>svg text.qf{fill:var(--orange)}
+[data-group=sim]{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px}[data-group=sim] .item{grid-template-columns:96px minmax(0,1fr);gap:16px}[data-group=doc] .item{grid-column:1/-1}
+@media (max-width:960px){.list[data-group=sim]{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:26px;padding-bottom:22px}.list,.how{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.board p{font-size:.9rem}.item{grid-template-columns:92px minmax(0,1fr);gap:16px}.filters{gap:0 20px}.filters button{min-height:44px;padding:8px 0}}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <p class="brand"><span class="logo">10</span> smath.io.vn</p>
-    <h1>Games <span>Toán 10</span></h1>
-    <p class="lead">Học Toán 10 qua trò chơi và mô phỏng: dự đoán, kiểm tra bằng mô hình, rồi tự giải thích. Chọn một trò bên dưới để bắt đầu.</p>
+    <div>
+      <h1>Games Toán 10</h1>
+      <p class="lead">Trò chơi và mô phỏng về mệnh đề, tập hợp, hệ thức lượng và vectơ. Ở mỗi trò, em dự đoán trước, kiểm tra bằng mô hình, rồi tự giải thích.</p>
+    </div>
+    <div class="board">
+      <svg id="tri" viewBox="0 0 460 262" role="img" aria-label="Tam giác ABC có AB = 5, AC = 7 và góc A thay đổi được"></svg>
+      <label for="ang"><span>Góc $A$</span><input id="ang" type="range" min="30" max="150" step="5" value="60"><output id="angOut" for="ang"></output></label>
+      <p id="bc" aria-live="polite"></p>
+    </div>
   </div>
 </header>
 
-<main>
+<main class="wrap">
   <div class="filters" role="group" aria-label="Lọc theo chủ đề">
-    <b>Chủ đề:</b>
-    <button class="chip" data-topic="all" aria-pressed="true">Tất cả</button>
-    <button class="chip" data-topic="logic" aria-pressed="false">Mệnh đề và tập hợp</button>
-    <button class="chip" data-topic="triangle" aria-pressed="false">Hệ thức lượng</button>
-    <button class="chip" data-topic="vector" aria-pressed="false">Vectơ</button>
+    <button data-topic="all" aria-pressed="true">Tất cả chủ đề</button>
+    <button data-topic="logic" aria-pressed="false">Mệnh đề và tập hợp</button>
+    <button data-topic="triangle" aria-pressed="false">Hệ thức lượng</button>
+    <button data-topic="vector" aria-pressed="false">Vectơ</button>
   </div>
+  <p id="stars"></p>
 
-  <section id="choi"><h2>🎮 Trò chơi</h2><div class="grid" data-group="game"></div></section>
-  <section id="mophong"><h2>🔬 Mô phỏng</h2><div class="grid" data-group="sim"></div></section>
-  <section id="giaovien"><h2>📄 Phiếu học tập và hướng dẫn</h2><div class="grid" data-group="doc"></div></section>
+  <section id="choi"><h2>Trò chơi</h2><div class="list" data-group="game"></div></section>
+  <section id="mophong"><h2>Mô phỏng</h2><div class="list" data-group="sim"></div></section>
+  <section id="giaovien"><h2>Phiếu học tập và hướng dẫn</h2><div class="list" data-group="doc"></div></section>
 
   <section>
-    <h2>💡 Cách chơi hiệu quả</h2>
-    <div class="tips">
-      <div class="tip"><b>1. Dự đoán trước</b>Ghi dự đoán và lý do vào phiếu trước khi bấm kiểm tra.</div>
-      <div class="tip"><b>2. Kiểm tra bằng mô hình</b>Dùng mô phỏng để đo, đếm, so sánh với kết quả tính.</div>
-      <div class="tip"><b>3. Tự sửa sai</b>Nếu chưa khớp, tìm chỗ sai rồi giải thích lại cho bạn cùng nhóm.</div>
-    </div>
+    <h2>Cách chơi hiệu quả</h2>
+    <ol class="how">
+      <li><b>Dự đoán trước.</b> Ghi dự đoán và lý do vào phiếu trước khi bấm kiểm tra.</li>
+      <li><b>Kiểm tra bằng mô hình.</b> Dùng mô phỏng để đo, đếm, so sánh với kết quả tính.</li>
+      <li><b>Tự sửa sai.</b> Nếu chưa khớp, tìm chỗ sai rồi giải thích lại cho bạn cùng nhóm.</li>
+    </ol>
   </section>
 </main>
 
-<footer>Games Toán 10 · Trường THPT Đức Linh · Phạm Hải Linh · Nguyễn Thành Sơn</footer>
+<footer><div class="wrap"><p>Games Toán 10, Trường THPT Đức Linh. Phạm Hải Linh và Nguyễn Thành Sơn.</p></div></footer>
 
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="assets/math.js"></script>
 <script>
-/* Thêm trò chơi mới: chép file HTML vào thư mục games/ rồi thêm một dòng vào danh sách dưới đây.
+"use strict";
+/* Hình nhỏ của từng mục, khung 124 x 92. Lớp nét: xem phần CSS "nét vẽ của hình nhỏ". */
+const grid = Array.from({ length: 9 }, (_, i) => `M${14 + 12 * i} 6V86`).join("") + Array.from({ length: 6 }, (_, i) => `M6 ${16 + 12 * i}H118`).join("");
+const FIG = {
+  cosin: `<path class="f" d="M20 74H104L46 18Z"/><path class="s" d="M104 74H20L46 18"/><path class="q" d="M104 74L46 18"/><path class="s" d="M36 74A16 16 0 0 0 26.7 59.5"/><text class="qf" x="86" y="40">?</text>`,
+  robot: `<path class="t" d="${grid}"/><path class="s" d="M50 52L71 31"/><path class="sf" d="M74 28l-3.2 9.5-6.3-6.3z"/><path class="q" stroke-dasharray="4 4" d="M50 52L32 70"/><circle class="q" cx="26" cy="76" r="6.5" style="fill:#fff"/><circle class="sf" cx="50" cy="52" r="4.5"/>`,
+  venn: `<circle class="f" cx="48" cy="46" r="29"/><circle class="f" cx="76" cy="46" r="29"/><path d="M62 20.6A29 29 0 0 1 62 71.4A29 29 0 0 1 62 20.6" fill="#f3d3a8"/><circle class="s" cx="48" cy="46" r="29"/><circle class="s" cx="76" cy="46" r="29"/><text x="34" y="51">A</text><text x="90" y="51">B</text>`,
+  counter: `<rect class="s" x="12" y="28" width="28" height="36" rx="3"/><rect class="s" x="48" y="28" width="28" height="36" rx="3"/><rect class="q" x="84" y="28" width="28" height="36" rx="3"/><text x="26" y="51">6</text><text x="62" y="51">12</text><text class="qf" x="98" y="51">4</text>`,
+  error: `<path class="s" d="M28 22H92M28 38H104M28 70H74"/><path class="q" d="M28 54H98M102 48l10 10m0-10l-10 10"/><g style="font-size:11px"><text x="17" y="26" style="font-size:12px">1</text><text x="17" y="42" style="font-size:12px">2</text><text class="qf" x="17" y="58" style="font-size:12px">3</text><text x="17" y="74" style="font-size:12px">4</text></g>`,
+  clock: `<path class="f" d="M62 48V19A29 29 0 1 1 33 48Z"/><circle class="s" cx="62" cy="48" r="29"/><path class="s" d="M62 19v5M91 48h-5M62 77v-5M33 48h5M57 12h10"/><path class="q" d="M62 48V28"/><circle class="sf" cx="62" cy="48" r="3"/>`,
+  stations: `<path class="s" stroke-dasharray="4 5" d="M22 66C38 34 50 34 62 46S90 60 102 26"/><g fill="#fff"><circle class="s" cx="22" cy="66" r="11" style="fill:#fff"/><circle class="s" cx="62" cy="46" r="11" style="fill:#fff"/><circle class="q" cx="102" cy="26" r="11" style="fill:#fff"/></g><text x="22" y="71">1</text><text x="62" y="51">2</text><text class="qf" x="102" y="31">3</text>`,
+  quiz: `<path class="s" d="M42 22H104M42 54H88M42 70H98"/><path class="q" d="M42 38H96"/><text x="25" y="27">A</text><text class="qf" x="25" y="43">B</text><text x="25" y="59">C</text><text x="25" y="75">D</text>`,
+  cards: `<circle class="s" cx="48" cy="46" r="29"/><circle class="s" cx="76" cy="46" r="29"/><g class="sf"><circle cx="30" cy="40" r="3.5"/><circle cx="33" cy="54" r="3.5"/><circle cx="62" cy="38" r="3.5"/><circle cx="92" cy="40" r="3.5"/><circle cx="89" cy="55" r="3.5"/></g><path class="q" d="M40 68Q52 70 60 60M60 60l-6.5 1.5M60 60l-.5 6.5"/>`,
+  ruler: `<path class="s" d="M84 74H30L48 18"/><path class="q" d="M84 74L48 18"/><path class="q" style="stroke-width:1.3" d="${Array.from({ length: 12 }, (_, i) => { const t = i / 11, x = 48 + 36 * t, y = 18 + 56 * t, h = i % 3 ? 5 : 9; return `M${x.toFixed(1)} ${y.toFixed(1)}l${(h * .84).toFixed(1)} ${(-h * .54).toFixed(1)}`; }).join("")}"/><text x="24" y="86">A</text><text x="92" y="86">B</text><text x="42" y="15">C</text>`,
+  scale: `<path class="t" d="${grid}"/><path class="s" d="M26 64L47 50"/><path class="sf" d="M50 48l-5.5 8.2-5-7.4z"/><path class="q" d="M50 76L95 46"/><path class="qf" d="M98 44l-5.5 8.2-5-7.4z"/>`,
+  sheet: `<path class="s" d="M32 10H92V82H32Z"/><path class="t" style="stroke:#6f8d7f" d="M40 34H84V74H40ZM40 47.3H84M40 60.6H84M54 34V74M69 34V74"/><path class="s" d="M40 20H70"/>`
+};
+/* Thêm trò chơi mới: chép file HTML vào thư mục games/ rồi thêm một mục vào danh sách dưới đây.
    group: "game" (trò chơi) | "sim" (mô phỏng) | "doc" (phiếu, hướng dẫn)
-   topics: "logic" | "triangle" | "vector" (có thể nhiều chủ đề) */
+   fig: tên một hình trong FIG; topics: "logic" | "triangle" | "vector" (có thể nhiều chủ đề) */
+const SIM = "games/SK_6_Mo_phong_Tro_choi_Toan10.html";
+const ALL = ["logic", "triangle", "vector"];
 const ITEMS = [
-  {
-    group: "game", icon: "🚑", color: "var(--t-tri)",
-    title: "Thử thách Toán 10: Mở khóa trạm cứu hộ",
-    desc: "Ba trò chơi theo đội: Mở khóa trạm cứu hộ, Bắt lỗi máy đo, Đoán quy tắc bí mật.",
-    topics: ["logic", "triangle", "vector"],
-    href: "games/Ba_tro_choi_SK_6.html", kind: "Theo nhóm"
-  },
-  {
-    group: "game", icon: "❓", color: "var(--t-all)",
-    title: "Đố vui trắc nghiệm Toán 10",
-    desc: "12 câu trắc nghiệm có giải thích. Lọc theo chủ đề trong trò chơi, mở thẻ “Trò chơi”.",
-    topics: ["logic", "triangle", "vector"],
-    href: "games/SK_6_Mo_phong_Tro_choi_Toan10.html", kind: "Cá nhân"
-  },
-  {
-    group: "sim", icon: "⭕", color: "var(--t-logic)",
-    title: "Sơ đồ Venn: chuyển thẻ",
-    desc: "Kéo thẻ học sinh giữa các miền, dự đoán số phần tử của giao, hợp.",
-    topics: ["logic"],
-    href: "games/SK_6_Mo_phong_Tro_choi_Toan10.html", kind: "Mô phỏng"
-  },
-  {
-    group: "sim", icon: "📐", color: "var(--t-tri)",
-    title: "Đo cạnh BC khi thay đổi góc A",
-    desc: "Đổi góc, dùng thước ảo đo BC rồi so với định lý côsin. Mở thẻ “Đo tam giác”.",
-    topics: ["triangle"],
-    href: "games/SK_6_Mo_phong_Tro_choi_Toan10.html", kind: "Mô phỏng"
-  },
-  {
-    group: "sim", icon: "➡️", color: "var(--t-vec)",
-    title: "Nhân vectơ với một số",
-    desc: "Đổi hệ số k, dự đoán hướng và độ dài của v = ku trên lưới tọa độ. Mở thẻ “Vectơ”.",
-    topics: ["vector"],
-    href: "games/SK_6_Mo_phong_Tro_choi_Toan10.html", kind: "Mô phỏng"
-  },
-  {
-    group: "doc", icon: "📝", color: "#eef0e6",
-    title: "Phiếu học sinh và hướng dẫn giáo viên",
-    desc: "Phiếu ghi dự đoán theo trạm, bảng ghi số đo, đáp án và cách tổ chức. Có nút in.",
-    topics: ["logic", "triangle", "vector"],
-    href: "games/Phieu_hoc_sinh_va_huong_dan_SK_6.html", kind: "In được"
-  }
+  { id: "kho-bau-cosin", group: "game", fig: "cosin", title: "Kho báu côsin", kind: "chơi cá nhân", topics: ["triangle"], href: "games/kho-bau-cosin.html",
+    desc: "Qua 8 chặng, em dự đoán rồi dùng định lý côsin tìm khoảng cách hoặc góc. Sai được thử lại." },
+  { id: "robot-vecto", group: "game", fig: "robot", title: "Robot vectơ", kind: "chơi cá nhân", topics: ["vector"], href: "games/robot-vecto.html",
+    desc: "Chọn hệ số $k$ để đưa robot đến cục pin trên lưới tọa độ. Đoán hướng và độ dài trước khi điều khiển." },
+  { id: "doi-truong-venn", group: "game", fig: "venn", title: "Đội trưởng Venn", kind: "chơi cá nhân", topics: ["logic"], href: "games/doi-truong-venn.html",
+    desc: "Điều phối các nhóm trong lớp bằng sơ đồ Venn: hợp, giao, chỉ một nhóm, chuyển thẻ giữa các miền." },
+  { id: "tho-san-phan-vi-du", group: "game", fig: "counter", title: "Thợ săn phản ví dụ", kind: "chơi cá nhân", topics: ["logic"], href: "games/tho-san-phan-vi-du.html",
+    desc: "Mệnh đề và mệnh đề đảo đúng hay sai? Chọn thẻ số làm phản ví dụ để bác bỏ mệnh đề sai." },
+  { id: "tham-tu-loi-sai", group: "game", fig: "error", title: "Thám tử bắt lỗi", kind: "chơi cá nhân", topics: ALL, href: "games/tham-tu-loi-sai.html",
+    desc: "Tìm dòng sai đầu tiên trong một lời giải, chọn lý do, rồi xem cách sửa." },
+  { id: "thu-thach-60s", group: "game", fig: "clock", title: "Thử thách 60 giây", kind: "chơi tính giờ", topics: ALL, href: "games/thu-thach-60s.html",
+    desc: "Trả lời nhanh các câu hỏi tạo ngẫu nhiên. Đúng liên tiếp thì điểm được nhân lên." },
+  { group: "game", fig: "stations", title: "Mở khóa trạm cứu hộ", kind: "chơi theo nhóm", topics: ALL, href: "games/Ba_tro_choi_SK_6.html",
+    desc: "Ba trò chơi theo đội: Mở khóa trạm cứu hộ, Bắt lỗi máy đo, Đoán quy tắc bí mật." },
+  { group: "game", fig: "quiz", title: "Đố vui trắc nghiệm Toán 10", kind: "chơi cá nhân", topics: ALL, href: SIM + "#game",
+    desc: "12 câu trắc nghiệm có giải thích, lọc được theo chủ đề." },
+  { group: "sim", fig: "cards", title: "Sơ đồ Venn: chuyển thẻ", topics: ["logic"], href: SIM + "#venn",
+    desc: "Kéo thẻ học sinh giữa các miền, dự đoán số phần tử của giao và hợp." },
+  { group: "sim", fig: "ruler", title: "Đo cạnh BC khi thay đổi góc A", topics: ["triangle"], href: SIM + "#triangle",
+    desc: "Đổi góc $A$, dùng thước ảo đo $BC$ rồi so với định lý côsin." },
+  { group: "sim", fig: "scale", title: "Nhân vectơ với một số", topics: ["vector"], href: SIM + "#vector",
+    desc: "Đổi hệ số $k$, dự đoán hướng và độ dài của $\\vec{v} = k\\vec{u}$ trên lưới tọa độ." },
+  { group: "doc", fig: "sheet", title: "Phiếu học sinh và hướng dẫn giáo viên", kind: "in được", topics: ALL, href: "games/Phieu_hoc_sinh_va_huong_dan_SK_6.html",
+    desc: "Phiếu ghi dự đoán theo trạm, bảng ghi số đo, đáp án và cách tổ chức." }
 ];
 const TOPIC_NAMES = { logic: "Mệnh đề và tập hợp", triangle: "Hệ thức lượng", vector: "Vectơ" };
+const STAR = '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z" stroke-width="1.6" stroke-linejoin="round"/>';
 
+function record(id) { try { return JSON.parse(localStorage.getItem("smath10:" + id)) || null; } catch (e) { return null; } }
 function render(topic) {
-  document.querySelectorAll("[data-group]").forEach(grid => {
-    grid.replaceChildren();
-    const list = ITEMS.filter(it => it.group === grid.dataset.group && (topic === "all" || it.topics.includes(topic)));
-    grid.closest("section").hidden = list.length === 0;
-    list.forEach(it => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="thumb" style="background:${it.color}"><span aria-hidden="true">${it.icon}</span><span class="kind">${it.kind}</span></div>
-        <div class="body">
-          <h3></h3><p></p>
-          <div class="tags">${it.topics.map(t => `<span class="tag">${TOPIC_NAMES[t]}</span>`).join("")}</div>
-          <div class="go"><a href="${it.href}">Vào chơi →</a></div>
-        </div>`;
-      card.querySelector("h3").textContent = it.title;
-      card.querySelector("p").textContent = it.desc;
-      if (it.group === "doc") card.querySelector(".go a").textContent = "Mở phiếu →";
-      if (it.group === "sim") card.querySelector(".go a").textContent = "Mở mô phỏng →";
-      grid.append(card);
-    });
+  document.querySelectorAll("[data-group]").forEach(list => {
+    const items = ITEMS.filter(it => it.group === list.dataset.group && (topic === "all" || it.topics.includes(topic)));
+    list.closest("section").hidden = items.length === 0;
+    list.innerHTML = items.map(it => {
+      const rec = it.id ? record(it.id) : null;
+      const meta = [it.topics.length === 3 ? "Cả ba chủ đề" : it.topics.map(t => TOPIC_NAMES[t]).join(", "), it.kind].filter(Boolean).join(", ");
+      return `<article class="item"><svg viewBox="0 0 124 92" aria-hidden="true">${FIG[it.fig] || ""}</svg><div>
+        <h3><a href="${it.href}">${it.title}</a></h3><p>${it.desc}</p><p class="meta">${meta}</p>
+        ${rec && rec.plays ? `<div class="rec">${[1, 2, 3].map(i => `<svg viewBox="0 0 24 24" aria-hidden="true" class="${i <= rec.stars ? "" : "off"}">${STAR}</svg>`).join("")}<span>${+rec.stars || 0}/3 sao, kỷ lục ${+rec.best || 0} điểm</span></div>` : ""}</div></article>`;
+    }).join("");
   });
 }
-document.querySelectorAll(".chip").forEach(chip => chip.onclick = () => {
-  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
+const chips = document.querySelectorAll(".filters button");
+chips.forEach(chip => chip.onclick = () => {
+  chips.forEach(c => c.setAttribute("aria-pressed", String(c === chip)));
   render(chip.dataset.topic);
 });
 render("all");
+const mine = ITEMS.filter(i => i.id), got = mine.reduce((n, i) => n + ((record(i.id) || {}).stars || 0), 0);
+document.getElementById("stars").textContent = got ? `Em đã có ${got}/${mine.length * 3} sao trên máy này.` : "Chơi xong một trò, số sao và kỷ lục của em sẽ hiện ở đây.";
+
+/* Tam giác trên bảng: AB = 5, AC = 7 cố định, góc A thay đổi */
+const ang = document.getElementById("ang");
+function drawTri() {
+  const A = +ang.value, r = A * Math.PI / 180, s = 30, ax = 226, ay = 228, bx = ax + 5 * s, cx = ax + 7 * s * Math.cos(r), cy = ay - 7 * s * Math.sin(r);
+  const BC = Math.sqrt(74 - 70 * Math.cos(r)), nx = (ay - cy) / (BC * s), ny = (bx - cx) / (BC * s), R = 32;
+  const ux = Math.cos(r), uy = -Math.sin(r);
+  document.getElementById("angOut").textContent = A + "°";
+  document.getElementById("tri").innerHTML = `
+    <path d="M${ax} ${ay}H${bx}L${cx} ${cy}Z" fill="#fff" fill-opacity=".07"/>
+    <path d="M${bx} ${ay}H${ax}L${cx} ${cy}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M${bx} ${ay}L${cx} ${cy}" stroke="#f3d78c" stroke-width="3" stroke-linecap="round"/>
+    <path d="${A === 90 ? `M${ax + 18} ${ay}v-18h-18` : `M${ax + R} ${ay}A${R} ${R} 0 0 0 ${ax + R * ux} ${ay + R * uy}`}" fill="none" stroke="#fff" stroke-width="1.6"/>
+    <text x="${ax - 14}" y="${ay + 20}">A</text><text x="${bx + 14}" y="${ay + 20}">B</text><text x="${cx + (A > 90 ? -14 : 14)}" y="${Math.max(16, cy - 4)}">C</text>
+    <text x="${(ax + bx) / 2}" y="${ay + 24}">5</text><text x="${(ax + cx) / 2 + uy * 16}" y="${(ay + cy) / 2 - ux * 16 + 6}">7</text>
+    <text class="ask" x="${(bx + cx) / 2 + nx * 20}" y="${(ay + cy) / 2 - ny * 20 + 6}">?</text>`;
+  document.getElementById("bc").textContent = `$BC = \\sqrt{5^2 + 7^2 - 2 \\cdot 5 \\cdot 7 \\cdot \\cos ${A}^\\circ} \\approx ${BC.toLocaleString("vi-VN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}$`;
+}
+ang.oninput = drawTri; drawTri();
 </script>
 </body>
 </html>

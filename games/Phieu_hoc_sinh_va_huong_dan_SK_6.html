@@ -1,11 +1,25 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><title>Phiếu tổ chức trò chơi SK_6</title><style>body{max-width:820px;margin:24px auto;padding:12px;font:16px/1.5 'Segoe UI',sans-serif;color:#172b24}h1{line-height:1.15}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;text-align:left;padding:8px}button{font:inherit;padding:6px 14px}.space{height:44px}@media print{button{display:none}.teacher{break-before:page}body{margin:0}}</style>
-<button onclick="print()">In phiếu</button><h1>Phiếu học sinh · Mở khóa trạm cứu hộ</h1><p>SK_6 · Lớp: __________ · Nhóm: __________ · Thành viên: ____________________</p>
-<table><thead><tr><th>Trạm</th><th>Dự đoán và căn cứ</th><th>Kiểm tra bằng mô hình</th><th>Điều em sửa hoặc giải thích</th></tr></thead><tbody>
-<tr class="space"><td>1. Kiểm danh 20, 17, 8</td><td></td><td></td><td></td></tr><tr class="space"><td>2. Đo BC ở 60°</td><td></td><td></td><td></td></tr><tr class="space"><td>3. Tìm k từ (3; 4) đến (−6; −8)</td><td></td><td></td><td></td></tr></tbody></table>
-<h2>Ghi kết quả đo</h2><p>BC lần 1: ______ · Lần 2: ______ · Trung bình: ______ · Kết quả tính: ______ · Sai lệch tuyệt đối: ______</p>
-<h2>Câu cá nhân cuối lượt</h2><p>Giữ AB = 5, AC = 7. Khi góc xen giữa tăng từ 60° lên 90°, BC tăng hay giảm? Giải thích bằng định lý cosin.</p><p>________________________________________________________________________</p><p>________________________________________________________________________</p>
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phiếu tổ chức trò chơi SK_6</title><link rel="stylesheet" href="../assets/base.css"><link rel="stylesheet" href="../assets/katex/katex.min.css"><style>
+main{max-width:860px;margin:18px auto 40px;padding:clamp(18px,5vw,44px);background:#fff;border:1px solid var(--line);overflow-wrap:anywhere}
+.bar{background:var(--green);display:flex;justify-content:space-between;align-items:center;padding:8px max(18px,calc((100% - 860px)/2))}
+.bar a{color:#fff;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}.bar a:focus-visible,.bar button:focus-visible{outline-color:#fff}
+button{font:inherit;font-weight:600;background:#fff;color:var(--green);border:0;border-radius:6px;padding:8px 18px;min-height:44px;cursor:pointer}
+.line{height:36px;border-bottom:1px solid var(--edge);margin:0}
+h1{font-size:1.6rem;line-height:1.25;margin:0 0 10px}h2{font-size:1.2rem;margin:28px 0 6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{border:1px solid var(--edge);text-align:left;padding:8px 10px;vertical-align:top}th{font-weight:600;background:var(--tint)}
+.space{height:64px}li{margin:10px 0}.teacher{margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+@media print{.bar{display:none}body{background:#fff;font-size:12pt}main{border:0;margin:0;padding:0;max-width:none}.teacher{break-before:page;border:0;margin:0;padding:0}.scroll{overflow:visible}}
+</style>
+<div class="bar"><a href="../index.html">Trang chủ</a><button onclick="print()">In phiếu</button></div><main><h1>Phiếu học sinh · Mở khóa trạm cứu hộ</h1><p>SK_6 · Lớp: __________ · Nhóm: __________ · Thành viên: ____________________</p>
+<div class="scroll"><table><thead><tr><th>Trạm</th><th>Dự đoán và căn cứ</th><th>Kiểm tra bằng mô hình</th><th>Điều em sửa hoặc giải thích</th></tr></thead><tbody>
+<tr class="space"><td>1. Kiểm danh 20, 17, 8</td><td></td><td></td><td></td></tr><tr class="space"><td>2. Đo $BC$ ở $60^\circ$</td><td></td><td></td><td></td></tr><tr class="space"><td>3. Tìm $k$ từ $(3; 4)$ đến $(-6; -8)$</td><td></td><td></td><td></td></tr></tbody></table></div>
+<h2>Ghi kết quả đo</h2><p>$BC$ lần 1: ______ · Lần 2: ______ · Trung bình: ______ · Kết quả tính: ______ · Sai lệch tuyệt đối: ______</p>
+<h2>Câu cá nhân cuối lượt</h2><p>Giữ $AB = 5$, $AC = 7$. Khi góc xen giữa tăng từ $60^\circ$ lên $90^\circ$, $BC$ tăng hay giảm? Giải thích bằng định lý côsin.</p><p class="line"></p><p class="line"></p>
 <section class="teacher"><h1>Hướng dẫn giáo viên · SK_6</h1><p>Mở <b>Ba_tro_choi_SK_6.html</b> trong Chrome hoặc Edge sau khi giải nén. Giữ tệp mô phỏng cùng thư mục.</p>
-<ol><li><b>Mở khóa trạm cứu hộ, 15 phút.</b> Lập đội 3–4 em, đổi người dự đoán, điều khiển và ghi kết quả qua từng trạm. Dành 2 phút cuối làm câu cá nhân. Ở Trạm 2, đội ghi dự đoán BC và căn cứ vào phiếu trước khi mở mô phỏng; màn hình chỉ hiện kết quả tính sau khi đội chốt dự đoán. Kết quả: 29 học sinh, BC = √39 ≈ 6,24 km, k = −2 và độ dài bằng 10.</li>
-<li><b>Bắt lỗi máy đo, 5 phút.</b> Cho từng cặp chỉ thao tác sai trước khi nhập kết quả. Đáp án: 7,2 − 1,0 = 6,2 cm; dùng cos 60°; chênh 0,4 cm nên đo lại.</li>
-<li><b>Đoán quy tắc bí mật, 5 phút.</b> Yêu cầu giải thích hướng trước khi tính hệ số. Đáp án: −2, 1/2, 0. Mỗi cặp tự tạo một lượt đố mới sau ba lượt mẫu.</li></ol>
-<p>Mỗi trạm cứu hộ có 3 điểm trên phiếu: 1 điểm dự đoán có căn cứ, 1 điểm kiểm tra bằng mô hình, 1 điểm giải thích hoặc tự sửa sai. Điểm trên màn hình đếm số lượt hoàn thành. Ở câu cá nhân, BC tăng từ √39 lên √74 vì cos 60° = 1/2 và cos 90° = 0.</p></section></html>
+<ol><li><b>Mở khóa trạm cứu hộ, 15 phút.</b> Lập đội 3–4 em, đổi người dự đoán, điều khiển và ghi kết quả qua từng trạm. Dành 2 phút cuối làm câu cá nhân. Ở Trạm 2, đội ghi dự đoán $BC$ và căn cứ vào phiếu trước khi mở mô phỏng; màn hình chỉ hiện kết quả tính sau khi đội chốt dự đoán. Kết quả: 29 học sinh, $BC = \sqrt{39} \approx 6,24$ km, $k = -2$ và độ dài bằng 10.</li>
+<li><b>Bắt lỗi máy đo, 5 phút.</b> Cho từng cặp chỉ thao tác sai trước khi nhập kết quả. Đáp án: $7,2 - 1,0 = 6,2$ cm; dùng $\cos 60^\circ$; chênh 0,4 cm nên đo lại.</li>
+<li><b>Đoán quy tắc bí mật, 5 phút.</b> Yêu cầu giải thích hướng trước khi tính hệ số. Đáp án: $-2$; $\dfrac12$; $0$. Mỗi cặp tự tạo một lượt đố mới sau ba lượt mẫu.</li></ol>
+<p>Mỗi trạm cứu hộ có 3 điểm trên phiếu: 1 điểm dự đoán có căn cứ, 1 điểm kiểm tra bằng mô hình, 1 điểm giải thích hoặc tự sửa sai. Điểm trên màn hình đếm số lượt hoàn thành. Ở câu cá nhân, $BC$ tăng từ $\sqrt{39}$ lên $\sqrt{74}$ vì $\cos 60^\circ = \dfrac12$ và $\cos 90^\circ = 0$.</p></section></main>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/math.js"></script>
+</html>

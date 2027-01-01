@@ -7,11 +7,28 @@ Tên miền dự kiến: **https://smath.io.vn**
 
 ```
 index.html     Trang chủ: liệt kê, lọc theo chủ đề, liên kết tới từng trò
-games/         Các file HTML trò chơi (giữ nguyên nội dung gốc)
+games/         Các file HTML trò chơi (3 file SK_6 giữ nguyên nội dung + 6 trò chơi mới)
+assets/        base.css   phông chữ và bảng màu của toàn trang (đổi màu ở :root)
+               common.css, common.js   dùng chung cho 6 trò chơi (âm thanh, lưu sao, màn kết quả)
+               math.js, katex/         hiển thị công thức
+               fonts/                  phông Be Vietnam Pro
 404.html       Trang báo lỗi khi gõ sai địa chỉ
 CNAME          Tên miền riêng cho GitHub Pages (smath.io.vn)
 .nojekyll      Cho GitHub Pages phục vụ file nguyên trạng
 ```
+
+## Trò chơi mới (xây theo quy trình Dự đoán, Kiểm tra, Giải thích, Vận dụng của sáng kiến SK_6)
+
+| Trò chơi | Chủ đề | Ý tưởng |
+|---|---|---|
+| Kho báu côsin | Hệ thức lượng | Đoán BC dài hơn hay ngắn hơn, rồi tính BC hoặc góc A |
+| Robot vectơ | Vectơ | Đoán hướng và độ dài, chọn k để robot tới pin |
+| Đội trưởng Venn | Mệnh đề và tập hợp | Hợp, giao, chỉ một nhóm, chuyển thẻ giữa các miền |
+| Thợ săn phản ví dụ | Mệnh đề và tập hợp | Mệnh đề, mệnh đề đảo, chọn thẻ số làm phản ví dụ |
+| Thám tử bắt lỗi | Cả 3 chủ đề | Tìm dòng sai trong lời giải, chọn lý do |
+| Thử thách 60 giây | Cả 3 chủ đề | Câu hỏi ngẫu nhiên, đúng liên tiếp được nhân điểm |
+
+Điểm cao và số sao được lưu ngay trên trình duyệt của học sinh (localStorage), không cần tài khoản, và hiện trên trang chủ.
 
 ## Thêm trò chơi mới
 
@@ -21,15 +38,24 @@ CNAME          Tên miền riêng cho GitHub Pages (smath.io.vn)
 ```js
 {
   group: "game",            // "game" trò chơi | "sim" mô phỏng | "doc" phiếu, hướng dẫn
-  icon: "🎯", color: "var(--t-vec)",
+  fig: "robot",             // tên một hình trong danh sách FIG, hoặc vẽ thêm hình SVG mới
   title: "Tên trò chơi",
   desc: "Mô tả ngắn một câu.",
   topics: ["vector"],       // "logic" | "triangle" | "vector"
-  href: "games/ten_file.html", kind: "Cá nhân"
+  href: "games/ten_file.html", kind: "chơi cá nhân"
 },
 ```
 
-Muốn thêm chủ đề mới (ví dụ hàm số bậc hai): thêm một nút `chip` trong `index.html` và một dòng trong `TOPIC_NAMES`.
+Muốn thêm chủ đề mới (ví dụ hàm số bậc hai): thêm một nút có `data-topic` trong khối `filters` của `index.html` và một dòng trong `TOPIC_NAMES`.
+
+## Viết công thức
+
+Nạp `assets/katex/katex.min.css`, `katex.min.js`, `auto-render.min.js` và `assets/math.js` như các trò có sẵn, rồi viết công thức giữa hai dấu `$`, ví dụ `$BC^2 = AB^2 + AC^2$`. Trong chuỗi JavaScript phải gõ hai dấu gạch chéo: `"$\\vec{u}$"`. Dấu phẩy thập phân viết bình thường: `$6,24$`.
+
+## Quy ước giao diện
+
+- Màu xanh `--green` là màu nhấn duy nhất, dùng cho nút chính, thẻ đang mở, liên kết. Màu cam chỉ dùng trong hình vẽ cho đại lượng cần tìm. Xanh lá và đỏ chỉ dùng cho kết quả đúng, sai.
+- Không dùng emoji; biểu tượng là SVG nét đơn.
 
 ## Xem thử trên máy
 
