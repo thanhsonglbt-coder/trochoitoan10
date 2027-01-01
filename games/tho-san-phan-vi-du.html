@@ -1,25 +1,25 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thợ săn phản ví dụ · Games Toán 10</title><link rel="stylesheet" href="../assets/common.css">
+<title>Thợ săn phản ví dụ · Games Toán 10</title><link rel="stylesheet" href="../assets/katex/katex.min.css"><link rel="stylesheet" href="../assets/common.css">
 <style>
-.stmt{background:#f6f9f5;border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0;font-size:1.12rem}
-.stmt b{color:var(--green)}
+.stmt{background:var(--tint);border:0;border-radius:6px;padding:12px 16px;margin:8px 0;font-size:1.08rem}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 @media (min-width:520px){.cards{grid-template-columns:repeat(6,1fr)}}
-.cardnum{font:inherit;font-size:1.6rem;font-weight:800;background:#fff;border:3px solid var(--blue);color:var(--blue);border-radius:14px;min-height:72px;cursor:pointer;box-shadow:0 3px 0 rgba(40,108,137,.25)}
-.cardnum:hover:not(:disabled){transform:translateY(-2px)}
+.cardnum{font:inherit;font-family:var(--math);font-size:1.8rem;background:#fff;border:1px solid var(--edge);color:var(--ink);border-radius:6px;min-height:76px;cursor:pointer}
+.cardnum:hover:not(:disabled){border-color:var(--green);background:var(--tint)}
+.cardnum.right::after,.cardnum.wrong::after{display:inline-block;margin-left:6px}
 .cardnum.right{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
 .cardnum.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
 .cardnum:disabled{cursor:default}
 </style></head>
 <body>
-<header class="top"><a class="home" href="../index.html">← Trang chủ</a><h1>🔍 Thợ săn phản ví dụ</h1><button id="snd" class="icon" aria-label="Bật hoặc tắt âm thanh">🔊</button></header>
+<header class="top"><a class="home" href="../index.html">Trang chủ</a><h1>Thợ săn phản ví dụ</h1><button id="snd" class="icon" aria-label="Bật hoặc tắt âm thanh"></button></header>
 <main>
 <section id="intro" class="panel">
   <h2>Mệnh đề nào đúng? Mệnh đề đảo thì sao?</h2>
-  <p>Mỗi vòng có một mệnh đề dạng <b>"Nếu P thì Q"</b> với n là số tự nhiên khác 0. Em hãy <b>dự đoán</b> mệnh đề và mệnh đề đảo đúng hay sai, rồi <b>săn phản ví dụ</b>: chọn tấm thẻ số làm cho mệnh đề sai.</p>
-  <p class="muted">8 vòng · mỗi vòng tối đa 3 điểm · một ví dụ đúng không chứng minh được mệnh đề, nhưng một phản ví dụ đủ để bác bỏ nó!</p>
-  <button class="btn" id="start">Bắt đầu săn</button>
+  <p>Mỗi vòng có một mệnh đề dạng “Nếu $P$ thì $Q$” với $n$ là số tự nhiên khác 0. Em hãy <b>dự đoán</b> mệnh đề và mệnh đề đảo đúng hay sai, rồi <b>săn phản ví dụ</b>: chọn tấm thẻ số làm cho mệnh đề sai.</p>
+  <p class="muted">Có 8 vòng, mỗi vòng tối đa 3 điểm. Một ví dụ đúng không chứng minh được mệnh đề, nhưng một phản ví dụ đủ để bác bỏ mệnh đề.</p>
+  <button class="btn" id="start">Bắt đầu</button>
 </section>
 <section id="play" class="panel" hidden>
   <div class="hud"><span id="hRound"></span><span id="hScore"></span></div>
@@ -30,9 +30,12 @@
   <div id="area"></div>
   <div id="fb" aria-live="polite"></div>
   <div id="exp"></div>
-  <p><button class="btn" id="next" hidden>Vòng tiếp theo →</button></p>
+  <p><button class="btn" id="next" hidden>Vòng tiếp theo</button></p>
 </section>
 </main>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/katex/auto-render.min.js"></script>
+<script src="../assets/math.js"></script>
 <script src="../assets/common.js"></script>
 <script>
 const {$, rand, pick, shuffle, el} = SM;
@@ -60,15 +63,15 @@ function startRound() {
   $("hRound").textContent = `Vòng ${idx + 1} / ${rounds.length}`; $("hScore").textContent = `Điểm: ${score}`;
   $("prog").style.width = (idx / rounds.length * 100) + "%";
   ["fb", "exp", "area"].forEach(i => $(i).replaceChildren()); $("next").hidden = true;
-  $("stmt").innerHTML = `<div>P: <b>${p.p}</b></div><div>Q: <b>${p.q}</b></div><div style="margin-top:6px">Mệnh đề: <b>"Nếu P thì Q"</b></div>`;
+  $("stmt").innerHTML = `<div>$P$: ${p.p}</div><div>$Q$: ${p.q}</div>`;
   SM.steps($("stepper"), ["Dự đoán mệnh đề", "Dự đoán mệnh đề đảo", "Săn phản ví dụ"], 0);
-  $("question").innerHTML = `Mệnh đề <b>"Nếu ${p.p} thì ${p.q}"</b> đúng hay sai?`;
+  $("question").innerHTML = `Mệnh đề <b>“Nếu ${p.p} thì ${p.q}”</b> đúng hay sai?`;
   tf(cur.fwd, ok => {
-    if (!ok) mistakes.push(`"Nếu ${p.p} thì ${p.q}" là mệnh đề ${cur.fwd ? "đúng" : "sai"}.`);
+    if (!ok) mistakes.push(`“Nếu ${p.p} thì ${p.q}” là mệnh đề ${cur.fwd ? "đúng" : "sai"}.`);
     SM.steps($("stepper"), ["Dự đoán mệnh đề", "Dự đoán mệnh đề đảo", "Săn phản ví dụ"], 1);
-    $("question").innerHTML = `Mệnh đề đảo <b>"Nếu ${p.q} thì ${p.p}"</b> đúng hay sai?`;
+    $("question").innerHTML = `Mệnh đề đảo <b>“Nếu ${p.q} thì ${p.p}”</b> đúng hay sai?`;
     tf(cur.rev, ok2 => {
-      if (!ok2) mistakes.push(`Mệnh đề đảo "Nếu ${p.q} thì ${p.p}" là ${cur.rev ? "đúng" : "sai"}.`);
+      if (!ok2) mistakes.push(`Mệnh đề đảo “Nếu ${p.q} thì ${p.p}” là ${cur.rev ? "đúng" : "sai"}.`);
       hunt();
     }, "r");
   }, "f");
@@ -89,32 +92,32 @@ function hunt() {
   const { p, fwd, rev } = cur;
   SM.steps($("stepper"), ["Dự đoán mệnh đề", "Dự đoán mệnh đề đảo", "Săn phản ví dụ"], 2);
   if (fwd && rev) {
-    $("question").innerHTML = `Cả hai mệnh đề đều đúng. Em kết luận gì về P và Q?`;
+    $("question").innerHTML = `Cả hai mệnh đề đều đúng. Em kết luận gì về $P$ và $Q$?`;
     const box = el("div", "opts"), correct = 0;
-    ["P và Q tương đương (P ⇔ Q): P là điều kiện cần và đủ của Q", "Chỉ có P ⇒ Q, còn Q ⇒ P chưa chắc đúng", "Không kết luận được gì"].forEach((t, i) => {
+    ["$P$ và $Q$ tương đương ($P \\Leftrightarrow Q$): $P$ là điều kiện cần và đủ để có $Q$", "Chỉ có $P \\Rightarrow Q$, còn $Q \\Rightarrow P$ chưa chắc đúng", "Không kết luận được gì"].forEach((t, i) => {
       const b = el("button", "opt", t); box.append(b);
       b.onclick = () => {
         [...box.children].forEach((c, j) => { c.disabled = true; if (j === correct) c.classList.add("right"); else if (j === i) c.classList.add("wrong"); });
-        const ok = i === correct; SM.beep(ok); if (ok) score++; if (!ok) mistakes.push(`Khi cả P ⇒ Q và Q ⇒ P đều đúng thì P ⇔ Q (${p.p} ⇔ ${p.q}).`);
-        done(ok, `<div>Mọi số n thỏa P đều thỏa Q và ngược lại, nên "${p.p}" khi và chỉ khi "${p.q}".</div><div>Em không thể tìm được phản ví dụ nào cho hai mệnh đề này.</div>`);
+        const ok = i === correct; SM.beep(ok); if (ok) score++; if (!ok) mistakes.push(`Khi cả $P \\Rightarrow Q$ và $Q \\Rightarrow P$ đều đúng thì $P \\Leftrightarrow Q$ (${p.p} khi và chỉ khi ${p.q}).`);
+        done(ok, `<div>Mọi số $n$ thỏa mãn $P$ đều thỏa mãn $Q$ và ngược lại, nên “${p.p}” khi và chỉ khi “${p.q}”.</div><div>Em không thể tìm được phản ví dụ nào cho hai mệnh đề này.</div>`);
       };
     });
     $("area").replaceChildren(box); return;
   }
   // chọn mệnh đề sai cần phản ví dụ: ưu tiên mệnh đề đảo
   const target = !rev ? [p.Q, p.P] : [p.P, p.Q];
-  const which = !rev ? `đảo "Nếu ${p.q} thì ${p.p}"` : `"Nếu ${p.p} thì ${p.q}"`;
-  const need = !rev ? `Q đúng nhưng P sai` : `P đúng nhưng Q sai`;
-  $("question").innerHTML = `Mệnh đề ${which} là mệnh đề sai. Chọn <b>phản ví dụ</b>: số n làm cho <b>${need}</b>.`;
+  const which = !rev ? `đảo “Nếu ${p.q} thì ${p.p}”` : `“Nếu ${p.p} thì ${p.q}”`;
+  const need = !rev ? `$Q$ đúng nhưng $P$ sai` : `$P$ đúng nhưng $Q$ sai`;
+  $("question").innerHTML = `Mệnh đề ${which} là mệnh đề sai. Chọn <b>phản ví dụ</b>: số $n$ làm cho <b>${need}</b>.`;
   const nums = cards(p.P, p.Q, target), grid = el("div", "cards"); let tried = false;
   nums.forEach(n => {
     const b = el("button", "cardnum", n); b.setAttribute("aria-label", "Thẻ số " + n); grid.append(b);
     b.onclick = () => {
       const ok = target[0](n) && !target[1](n); SM.beep(ok);
       if (ok) { b.classList.add("right"); [...grid.children].forEach(c => c.disabled = true); if (!tried) score++;
-        done(!tried, `<div>Với n = ${n}: ${!rev ? `Q đúng nhưng P sai` : `P đúng nhưng Q sai`}, tức là mệnh đề ${which} không đúng với n = ${n}.</div><div>Chỉ cần một phản ví dụ là đủ kết luận mệnh đề đó sai.</div>`); }
+        done(!tried, `<div>Với $n = ${n}$: ${!rev ? `$Q$ đúng nhưng $P$ sai` : `$P$ đúng nhưng $Q$ sai`}, tức là mệnh đề ${which} không đúng với $n = ${n}$.</div><div>Chỉ cần một phản ví dụ là đủ kết luận mệnh đề đó sai.</div>`); }
       else { b.classList.add("wrong"); b.disabled = true; tried = true;
-        $("fb").replaceChildren(el("div", "fb no", `n = ${n} chưa phải phản ví dụ (${target[0](n) ? "cả hai vế đều đúng" : "vế điều kiện không thỏa"}). Chọn thẻ khác (không còn điểm cho vòng săn này).`));
+        $("fb").replaceChildren(el("div", "fb no", `$n = ${n}$ chưa phải phản ví dụ (${target[0](n) ? "cả hai vế đều đúng" : "vế điều kiện không thỏa"}). Chọn thẻ khác (không còn điểm cho vòng săn này).`));
         if ([...grid.children].every(c => c.disabled)) done(false, ""); }
     };
   });
@@ -125,11 +128,11 @@ function done(ok, html) {
   $("hScore").textContent = `Điểm: ${score}`;
   const { p, fwd, rev } = cur;
   const e = el("div", "exp");
-  e.innerHTML = `<div><b>Tổng kết:</b> "Nếu ${p.p} thì ${p.q}" là ${fwd ? "đúng" : "sai"}; mệnh đề đảo là ${rev ? "đúng" : "sai"}.</div>${html}`;
+  e.innerHTML = `<div><b>Tổng kết:</b> “Nếu ${p.p} thì ${p.q}” là ${fwd ? "đúng" : "sai"}; mệnh đề đảo là ${rev ? "đúng" : "sai"}.</div>${html}`;
   $("exp").replaceChildren(e);
-  $("fb").replaceChildren(el("div", "fb " + (ok ? "ok" : "no"), ok ? "Chính xác! +1 điểm." : "Chưa đúng ở bước này, hãy đọc tổng kết bên dưới."));
-  if (!ok && !(fwd && rev)) { const t = !rev ? [p.Q, p.P] : [p.P, p.Q]; let c = 0; for (let n = 1; n <= 40; n++) if (t[0](n) && !t[1](n)) { c = n; break; } mistakes.push(`Phản ví dụ cho mệnh đề ${!rev ? "đảo" : "ban đầu"} "${p.p} / ${p.q}": n = ${c}.`); }
-  $("next").hidden = false; $("next").textContent = idx === rounds.length - 1 ? "Xem kết quả" : "Vòng tiếp theo →"; $("next").focus();
+  $("fb").replaceChildren(el("div", "fb " + (ok ? "ok" : "no"), ok ? "Chính xác, được 1 điểm." : "Chưa đúng ở bước này, hãy đọc tổng kết bên dưới."));
+  if (!ok && !(fwd && rev)) { const t = !rev ? [p.Q, p.P] : [p.P, p.Q]; let c = 0; for (let n = 1; n <= 40; n++) if (t[0](n) && !t[1](n)) { c = n; break; } mistakes.push(`Phản ví dụ cho mệnh đề ${!rev ? "đảo" : "ban đầu"} (${p.p} / ${p.q}): $n = ${c}$.`); }
+  $("next").hidden = false; $("next").textContent = idx === rounds.length - 1 ? "Xem kết quả" : "Vòng tiếp theo"; $("next").focus();
 }
 $("next").onclick = () => {
   idx++;
